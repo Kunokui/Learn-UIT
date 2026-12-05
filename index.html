@@ -138,19 +138,40 @@ document.getElementById("q").addEventListener("input", render);
 window.addEventListener("hashchange", route);
 route();
 
-fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`)
-  .then(r => r.json())
-  .then(data => {
-    files = (data.tree || [])
-      .map(t => t.path)
-      .filter(p => /\.html$/i.test(p) && p !== "index.html")
-      .sort()
-      .map(parse);
-    render();
-  })
-  .catch(() => {
-    document.getElementById("list").innerHTML = '<p class="empty">Không tải được danh sách.</p>';
-  });
+// Danh sách bài lấy từ 3 nguồn, nguồn sau bổ sung cho nguồn trước:
+// 1) files.json trong repo (cùng domain, không bị giới hạn lượt gọi),
+// 2) bản lưu lần trước trên trình duyệt,
+// 3) GitHub API (luôn mới nhất nhưng chỉ 60 lượt/giờ cho mỗi IP; hết lượt thì trả 403).
+const CACHE_KEY = "learn-uit-files";
+function useList(paths) {
+  const list = [...new Set(paths)].filter(p => /\.html$/i.test(p) && p !== "index.html").sort();
+  if (!list.length) return false;
+  files = list.map(parse);
+  render();
+  return true;
+}
+let shown = false;
+try { shown = useList(JSON.parse(localStorage.getItem(CACHE_KEY) || "[]")); } catch (e) {}
+
+const fromJson = fetch("files.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : [])
+  .catch(() => []);
+const fromApi = fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`)
+  .then(r => r.ok ? r.json() : null)
+  .then(data => data && data.tree ? data.tree.map(t => t.path) : null)
+  .catch(() => null);
+
+fromJson.then(list => { if (list.length) shown = useList(list) || shown; });
+Promise.all([fromJson, fromApi]).then(([json, api]) => {
+  if (api) {
+    useList(api);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(api.filter(p => /\.html$/i.test(p)))); } catch (e) {}
+    shown = true;
+  }
+  if (!shown && !json.length) {
+    document.getElementById("list").innerHTML = '<p class="empty">Không tải được danh sách. Thử tải lại trang sau ít phút.</p>';
+  }
+});
 </script>
 </body>
 </html>
