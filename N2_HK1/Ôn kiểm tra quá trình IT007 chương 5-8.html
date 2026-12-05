@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiểm tra quá trình IT007</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Cùng hệ màu với trang Ôn thi cuối kỳ IT007: thanh tab dính trên cùng, một cột đọc tối đa 1040px. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --sunk:#E9EDF2; --ink:#141C26; --muted:#566273; --line:#D7DDE5;
+  --accent:#1D58B8; --accent-ink:#FFFFFF; --accent-soft:#E2EBF9; --warn:#9A4E06; --warn-soft:#FBEEDD;
+  --good:#17703F; --good-soft:#DDF2E5; --bad:#B0281E; --bad-soft:#F9E1DE;
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#161D26; --sunk:#1D2530; --ink:#E5EAF1; --muted:#98A4B3; --line:#2A3441;
+  --accent:#86ADF2; --accent-ink:#0F141A; --accent-soft:#1C2A40; --warn:#E6A65C; --warn-soft:#33261A;
+  --good:#63C78E; --good-soft:#16301F; --bad:#F08A80; --bad-soft:#3A1D1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#161D26; --sunk:#1D2530; --ink:#E5EAF1; --muted:#98A4B3; --line:#2A3441;
+  --accent:#86ADF2; --accent-ink:#0F141A; --accent-soft:#1C2A40; --warn:#E6A65C; --warn-soft:#33261A;
+  --good:#63C78E; --good-soft:#16301F; --bad:#F08A80; --bad-soft:#3A1D1B; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 18px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.lede{color:var(--muted);max-width:70ch;margin:0}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:0 0 auto;border:0;background:none;font:600 14px var(--f-body);color:var(--muted);padding:13px 12px 11px;border-bottom:3px solid transparent;cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:26px 60px}
+section.view{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+section.view>*,.chap>*,.card>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+@media (max-width:520px){.card{padding:14px 14px}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+pre{font-family:var(--f-mono);font-size:13px;line-height:1.5;background:var(--sunk);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:8px 0;white-space:pre}
+ul.tight,ol.tight{margin:4px 0 10px;padding-left:20px}
+ul.tight li,ol.tight li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.grid2>*{min-width:0}
+.mini{background:var(--sunk);border-radius:8px;padding:12px 14px}
+.mini h3{font-size:14px}
+.chap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.chap>h2 .num{font-family:var(--f-mono);font-size:14px;color:var(--accent);font-weight:600;display:block;letter-spacing:.06em}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.tablewrap{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;background:var(--sunk)}
+.formula{font-family:var(--f-mono);font-size:14px;background:var(--accent-soft);border-radius:8px;padding:10px 14px;display:grid;gap:4px;margin:6px 0 10px}
+.formula .c{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+.note{background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:14px}
+.note b{color:var(--warn)}
+.ex{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0}
+.ex .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block}
+.mt{font-family:var(--f-mono);font-size:13px;border-collapse:collapse;width:auto}
+.mt th,.mt td{border:1px solid var(--line);padding:3px 8px;text-align:center}
+.mt th{background:var(--sunk);color:var(--ink)}
+.mt td.l{text-align:left;font-weight:600}
+.mt td.ok{background:var(--good-soft);color:var(--good);font-weight:600}
+.mt td.no{background:var(--bad-soft);color:var(--bad)}
+/* toolbar + quiz */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 12px;font:600 13px var(--f-body);color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{font:600 14px var(--f-body);border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
+.scorebar{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;font-variant-numeric:tabular-nums}
+.scorebar b{font-family:var(--f-display);font-size:24px}
+.progress{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;flex:1 1 160px;min-width:120px;align-self:center}
+.progress i{display:block;height:100%;background:var(--accent)}
+.qlist{display:grid;gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.q>*{min-width:0}
+@media (max-width:520px){.q{padding:14px 12px}}
+.q.correct{border-color:var(--good)}
+.q.wrongq{border-color:var(--bad)}
+.q.skipped{border-color:var(--warn)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qhead .qn{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+.qtext{font-weight:500}
+.opts{display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;text-align:left;font:400 14.5px/1.5 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;width:100%}
+.opt>span{min-width:0;overflow-wrap:anywhere}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .L{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .L{color:var(--accent)}
+.opt.is-right{background:var(--good-soft);border-color:var(--good)}
+.opt.is-right .L{color:var(--good)}
+.opt.is-wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.is-wrong .L{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.explain{background:var(--accent-soft);border-radius:8px;padding:10px 14px;font-size:14px}
+.explain b.k{color:var(--accent)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+/* đề thi */
+.exambar{position:sticky;top:47px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.timer{font:700 24px var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.low{color:var(--bad)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.sheet button{font:600 12px var(--f-mono);padding:6px 0;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.sheet button.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.sheet button.ok{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+.sheet button.no{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.sheet button.skip{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.bigscore{font:800 56px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.statrow{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:var(--sunk);border-radius:8px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:700 20px var(--f-mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.confirm.on{display:flex}
+footer{color:var(--muted);font-size:13px;padding-block:20px 40px;border-top:1px solid var(--line)}
+@media (max-width:640px){nav.tabs button{padding:10px 9px 8px;font-size:13px}.exambar{top:42px}.timer{font-size:20px}}
+@media (prefers-reduced-motion:no-preference){.opt,.btn,.sheet button{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="eyebrow">IT007 · Hệ điều hành · Kiểm tra quá trình</div>
+  <h1>Ôn kiểm tra quá trình chương 5–8</h1>
+  <p class="lede">Tóm tắt Đồng bộ tiến trình, Deadlock, Quản lý bộ nhớ và Bộ nhớ ảo theo slide bài giảng 2024 (Week07–Week13), kèm trắc nghiệm luyện theo chương và đề kiểm tra thử <b>45 câu trong 30 phút</b>. Câu tính toán trong đề được sinh số mới mỗi lần làm. Bản lý thuyết đầy đủ, mô phỏng Banker/thay trang và đề cũ có ở <a href="Ôn thi cuối kỳ IT007.html">trang ôn thi cuối kỳ IT007</a>.</p>
+  <div class="chips-row"><span class="tag">45 câu trắc nghiệm</span><span class="tag">30 phút ≈ 40 giây/câu</span><span class="tag">C5 Đồng bộ</span><span class="tag">C6 Deadlock</span><span class="tag">C7 Quản lý bộ nhớ</span><span class="tag">C8 Bộ nhớ ảo</span></div>
+</header>
+
+<nav class="tabs" aria-label="Các phần ôn tập">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-view="lythuyet">Lý thuyết</button>
+    <button role="tab" data-view="luyentap">Luyện tập</button>
+    <button role="tab" data-view="kiemtra">Kiểm tra thử 45 câu</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= LÝ THUYẾT ================= -->
+<section class="view" id="v-lythuyet">
+  <div class="toc"><a href="#c5">5 · Đồng bộ</a><a href="#c6">6 · Deadlock</a><a href="#c7">7 · Quản lý bộ nhớ</a><a href="#c8">8 · Bộ nhớ ảo</a><a href="#meo">Mẹo làm bài</a></div>
+
+  <!-- CHƯƠNG 5 -->
+  <article class="chap" id="c5">
+    <h2><span class="num">CHƯƠNG 5 · WEEK 07–10</span>Đồng bộ tiến trình</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Khái niệm phải thuộc</h3>
+        <ul class="tight">
+          <li><b>Race condition</b>: nhiều tiến trình cùng truy cập dữ liệu chia sẻ, kết quả <b>phụ thuộc thứ tự thực thi</b>. <code>count++</code> dịch thành 3 lệnh máy (nạp vào thanh ghi, tăng, ghi lại) nên có thể bị xen giữa.</li>
+          <li><b>Critical section (CS)</b>: đoạn mã thao tác dữ liệu chia sẻ. Khung: <code>entry → CS → exit → remainder</code>.</li>
+          <li>3 yêu cầu của lời giải: <b>Mutual exclusion</b> (một tiến trình trong CS), <b>Progress</b> (tiến trình ở ngoài CS không cản người khác vào), <b>Bounded waiting</b> (chờ có giới hạn, không đói).</li>
+          <li><b>Liveness</b>: đảm bảo tiến trình thực sự tiến triển. Thất bại: deadlock, starvation, <b>priority inversion</b> (giải bằng <b>priority inheritance</b>).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hai nhóm giải pháp</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Nhóm</th><th>Gồm</th></tr></thead>
+          <tbody>
+            <tr><td><b>Busy waiting</b><br><span class="small muted">liên tục kiểm tra, tốn CPU</span></td><td><b>Phần mềm</b>: biến cờ, kiểm tra luân phiên (turn), Peterson, Bakery.<br><b>Phần cứng</b>: cấm ngắt, <code>test_and_set</code>, <code>compare_and_swap</code>, biến atomic, memory barrier.</td></tr>
+            <tr><td><b>Sleep &amp; Wakeup</b><br><span class="small muted">cần HĐH hỗ trợ, bị block</span></td><td>Mutex lock, <b>semaphore</b>, <b>monitor</b>, critical region.</td></tr>
+          </tbody></table></div>
+        <p class="small muted">Cấm ngắt chỉ đúng trên máy <b>một CPU</b>. TestAndSet đơn giản đảm bảo loại trừ tương hỗ nhưng <b>không</b> đảm bảo bounded waiting.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Peterson và Bakery</h3>
+<pre>// Pi (j là tiến trình còn lại)
+flag[i] = true; turn = j;
+while (flag[j] &amp;&amp; turn == j);
+  /* CS */
+flag[i] = false;</pre>
+        <ul class="tight small">
+          <li>Peterson: 2 tiến trình, biến <code>turn</code> + <code>flag[2]</code>, thỏa cả 3 yêu cầu. Trên CPU hiện đại có thể sai vì lệnh bị <b>sắp xếp lại</b> ⇒ cần memory barrier.</li>
+          <li>Kiểm tra luân phiên chỉ dùng <code>turn</code>: thỏa loại trừ tương hỗ, <b>vi phạm progress</b>.</li>
+          <li>Bakery: n tiến trình, mỗi tiến trình bốc một số; số <b>nhỏ nhất</b> vào trước; trùng số thì tiến trình có chỉ số nhỏ hơn vào trước.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Semaphore: quy tắc tính nhanh</h3>
+        <div class="formula"><span>wait(S): S--; nếu S &lt; 0 ⇒ block</span><span>signal(S): S++; nếu S ≤ 0 ⇒ đánh thức 1 tiến trình</span><span class="c">S ≥ 0: còn S lượt wait không bị block · S &lt; 0: |S| tiến trình đang chờ</span></div>
+        <div class="ex"><span class="lbl">Ví dụ</span>S = 2, lần lượt P1…P5 gọi <code>wait(S)</code>: S = 1, 0, −1, −2, −3 ⇒ P3, P4, P5 bị block. P1 gọi <code>signal(S)</code> ⇒ S = −2, đánh thức P3.</div>
+        <ul class="tight small">
+          <li>Loại trừ tương hỗ: <code>mutex = 1</code>. Đồng bộ thứ tự “A trước B”: <code>s = 0</code>, sau A <code>signal(s)</code>, trước B <code>wait(s)</code>.</li>
+          <li>Viết đảo <code>signal(mutex); CS; wait(mutex);</code> ⇒ mất loại trừ tương hỗ. Viết <code>wait(mutex); CS; wait(mutex);</code> ⇒ deadlock.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Monitor và 3 bài toán kinh điển</h3>
+      <div class="grid2">
+        <div class="mini"><h3>Monitor</h3><p class="small">Cấu trúc ngôn ngữ cấp cao; chỉ <b>một</b> tiến trình hoạt động trong monitor tại một thời điểm; biến cục bộ chỉ truy cập qua thủ tục của monitor. Biến điều kiện <code>x.wait()</code> / <code>x.signal()</code>; <code>x.signal()</code> khi không ai chờ thì <b>không có tác dụng</b> (khác semaphore là luôn tăng giá trị).</p></div>
+        <div class="mini"><h3>Bounded-buffer</h3><p class="small"><code>mutex = 1, empty = n, full = 0</code>. Producer: <code>wait(empty); wait(mutex) … signal(mutex); signal(full)</code>. Đảo thứ tự <code>wait(mutex)</code> lên trước <code>wait(empty)</code> có thể gây deadlock khi buffer đầy.</p></div>
+        <div class="mini"><h3>Readers–Writers</h3><p class="small"><code>rw_mutex = 1, mutex = 1, readcount = 0</code>. <code>mutex</code> bảo vệ <code>readcount</code>; Reader đầu tiên khóa <code>rw_mutex</code>, Reader cuối cùng mở. Ưu tiên Reader ⇒ Writer có thể bị <b>starvation</b>.</p></div>
+        <div class="mini"><h3>Dining-Philosophers</h3><p class="small">5 đũa là 5 semaphore = 1. Ai cũng cầm đũa trái trước ⇒ có thể deadlock. Tránh: tối đa 4 người ngồi, chỉ cầm khi đủ 2 đũa, hoặc người lẻ cầm trái trước còn người chẵn cầm phải trước.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CHƯƠNG 6 -->
+  <article class="chap" id="c6">
+    <h2><span class="num">CHƯƠNG 6 · WEEK 11</span>Deadlock</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Định nghĩa và 4 điều kiện cần</h3>
+        <p>Deadlock: tiến trình chờ một sự kiện <b>không bao giờ xảy ra</b>. Cả 4 điều kiện phải <b>đồng thời</b> xảy ra:</p>
+        <ol class="tight">
+          <li><b>Mutual exclusion</b>: có tài nguyên không chia sẻ được.</li>
+          <li><b>Hold and wait</b>: giữ ít nhất một tài nguyên và chờ thêm.</li>
+          <li><b>No preemption</b>: không lấy lại được tài nguyên, chỉ tiến trình tự trả.</li>
+          <li><b>Circular wait</b>: có chu trình chờ.</li>
+        </ol>
+        <p class="small muted">Starvation khác deadlock: tiến trình vẫn sẵn sàng nhưng bị trì hoãn mãi vì hệ thống ưu tiên tiến trình khác.</p>
+      </div>
+      <div class="card">
+        <h3>Đồ thị</h3>
+        <ul class="tight">
+          <li><b>RAG</b>: đỉnh là tiến trình và loại tài nguyên. Cạnh yêu cầu <code>Pi → Rj</code>, cạnh cấp phát <code>Rj → Pi</code>.</li>
+          <li>Không chu trình ⇒ <b>không</b> deadlock. Có chu trình + mỗi loại 1 thực thể ⇒ <b>có</b> deadlock. Có chu trình + nhiều thực thể ⇒ <b>có thể</b>.</li>
+          <li><b>Wait-for</b>: bỏ đỉnh tài nguyên khỏi RAG, cạnh <code>Pi → Pj</code> khi Pi chờ Pj. Dùng phát hiện deadlock khi mỗi loại <b>1 thực thể</b>, tìm chu trình O(n²).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bốn cách xử lý</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Cách</th><th>Ý chính</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ngăn</b> (prevention)</td><td>Phá ít nhất 1 trong 4 điều kiện. Hold-and-wait: xin hết một lần hoặc không giữ gì khi xin. No preemption: lấy lại tài nguyên đang giữ. Circular wait: đánh số tài nguyên, xin theo thứ tự <b>tăng dần</b>. Nhược: dùng tài nguyên kém hiệu quả.</td></tr>
+          <tr><td><b>Tránh</b> (avoidance)</td><td>Tiến trình khai báo nhu cầu <b>tối đa</b>; chỉ cấp khi hệ thống vẫn ở trạng thái <b>an toàn</b>. RAG (1 thực thể) hoặc <b>Banker</b> (nhiều thực thể).</td></tr>
+          <tr><td><b>Phát hiện và phục hồi</b></td><td>Cho deadlock xảy ra rồi phát hiện (wait-for, hoặc giải thuật như Banker dùng Request thay Need, O(m·n²)). Phục hồi: báo người vận hành, <b>chấm dứt</b> lần lượt từng tiến trình, hoặc <b>lấy lại tài nguyên</b> (chọn nạn nhân, rollback, tránh starvation).</td></tr>
+          <tr><td><b>Bỏ qua</b></td><td>Coi như không có deadlock; đa số HĐH (UNIX, Windows) chọn cách này.</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Dạng tính: Banker</h3>
+      <div class="formula"><span>Need = Max − Allocation · Work = Available</span><span>Tìm Pi chưa xong có Need_i ≤ Work ⇒ Work += Allocation_i</span><span class="c">Xếp được hết tiến trình ⇒ an toàn (safe) ⇒ không deadlock. Không xếp được ⇒ unsafe ⇒ có thể deadlock.</span></div>
+      <div class="ex"><span class="lbl">Ví dụ</span>
+        <div class="tablewrap"><table class="mt">
+          <thead><tr><th></th><th colspan="3">Allocation</th><th colspan="3">Max</th><th colspan="3">Need</th></tr><tr><th></th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="l">P0</td><td>0</td><td>1</td><td>0</td><td>4</td><td>3</td><td>3</td><td>4</td><td>2</td><td>3</td></tr>
+            <tr><td class="l">P1</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+            <tr><td class="l">P2</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td><td>6</td><td>0</td><td>0</td></tr>
+            <tr><td class="l">P3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+          </tbody></table></div>
+        <p class="small">Available = (2, 3, 2). Work: (2,3,2) <b>P1</b>→ (4,3,2) <b>P3</b>→ (6,4,3) <b>P0</b>→ (6,5,3) <b>P2</b>→ (9,5,5). Chuỗi an toàn &lt;P1, P3, P0, P2&gt;.</p>
+        <p class="small">Yêu cầu cấp thêm: kiểm tra lần lượt <b>Request ≤ Need</b> (sai ⇒ báo lỗi), <b>Request ≤ Available</b> (sai ⇒ chờ), giả định cấp rồi chạy lại kiểm tra an toàn (không an toàn ⇒ chờ, khôi phục).</p>
+      </div>
+      <div class="formula"><span>n tiến trình, mỗi tiến trình cần tối đa k thực thể của 1 loại tài nguyên</span><span>Số thực thể tối thiểu để chắc chắn không deadlock = n·(k − 1) + 1</span><span class="c">Ví dụ 3 tiến trình, mỗi tiến trình cần tối đa 4 ⇒ 3·3 + 1 = 10.</span></div>
+    </div>
+  </article>
+
+  <!-- CHƯƠNG 7 -->
+  <article class="chap" id="c7">
+    <h2><span class="num">CHƯƠNG 7 · WEEK 12</span>Quản lý bộ nhớ</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Địa chỉ và chuyển đổi</h3>
+        <ul class="tight">
+          <li><b>Địa chỉ luận lý</b> (= ảo): CPU sinh ra. <b>Địa chỉ vật lý</b> (= thực): nằm trong bộ nhớ. <b>MMU</b> ánh xạ luận lý → vật lý lúc chạy.</li>
+          <li>Linker gộp các object module thành <b>load module</b>; loader nạp nó vào bộ nhớ.</li>
+          <li>Thời điểm chuyển đổi: <b>compile time</b> (mã tuyệt đối, đổi chỗ nạp phải biên dịch lại), <b>load time</b> (mã khả tái định vị, đổi chỗ phải nạp lại), <b>execution time</b> (di chuyển được khi chạy, cần phần cứng).</li>
+          <li><b>Dynamic linking</b>: liên kết thư viện lúc chạy, cần HĐH. <b>Dynamic loading</b>: thủ tục chỉ nạp khi được gọi, không cần HĐH hỗ trợ đặc biệt. <b>Overlay</b>: dùng khi chương trình lớn hơn partition.</li>
+          <li><b>Swapping</b>: đưa tiến trình ra bộ nhớ phụ rồi nạp lại (roll out, roll in).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cấp phát liên tục và phân mảnh</h3>
+        <ul class="tight">
+          <li><b>Fixed partitioning</b>: số partition cố định ⇒ <b>phân mảnh nội</b>. <b>Dynamic partitioning</b>: cấp đúng kích thước ⇒ <b>phân mảnh ngoại</b>, khắc phục bằng <b>kết khối</b> (compaction).</li>
+          <li>Chọn vùng trống: <b>first-fit</b> (đầu tiên từ đầu bộ nhớ), <b>next-fit</b> (đầu tiên từ vị trí cấp lần trước), <b>best-fit</b> (nhỏ nhất đủ chứa), <b>worst-fit</b> (lớn nhất).</li>
+        </ul>
+        <div class="ex"><span class="lbl">Ví dụ</span>Vùng trống 120, 450, 230, 310, 560 KB; cần 220 KB ⇒ first-fit 450, best-fit 230, worst-fit 560.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Phân trang (paging)</h3>
+      <ul class="tight">
+        <li>Bộ nhớ vật lý chia thành <b>frame</b>, bộ nhớ luận lý chia thành <b>page</b> cùng kích thước (lũy thừa 2). Mỗi tiến trình có một bảng trang; <b>PTBR</b> trỏ tới bảng trang, <b>PTLR</b> là kích thước bảng.</li>
+        <li>Không có phân mảnh ngoại, <b>có phân mảnh nội</b> ở trang cuối. Bảng trang có valid-invalid bit để bảo vệ.</li>
+        <li>Phân trang đa cấp (chia p thành p1, p2…), bảng trang băm, <b>bảng trang nghịch đảo</b> (một bảng cho cả hệ thống, mỗi mục ứng với một frame).</li>
+      </ul>
+      <div class="formula"><span>p = địa chỉ div kích thước trang · d = địa chỉ mod kích thước trang</span><span>Địa chỉ vật lý = f × kích thước trang + d   (f = bảng_trang[p])</span><span class="c">Hex với trang 4 KB: 3 chữ số hex cuối là offset, phần đầu là số trang.</span></div>
+      <div class="grid2">
+        <div class="ex"><span class="lbl">Ví dụ thập phân</span>Trang 1 KB, bảng trang 0→5, 1→2, 2→7, 3→0. Địa chỉ 2100 = 2·1024 + 52 ⇒ trang 2, khung 7 ⇒ 7·1024 + 52 = <b>7220</b>.</div>
+        <div class="ex"><span class="lbl">Ví dụ hex</span>Trang 4 KB, địa chỉ <code>0x3A7F</code> ⇒ trang 0x3, offset 0xA7F. Trang 3 ở khung 0x12 ⇒ <b>0x12A7F</b>.</div>
+      </div>
+      <div class="formula"><span>Số bit địa chỉ luận lý = log₂(số trang) + log₂(kích thước trang)</span><span>Số bit địa chỉ vật lý = log₂(số frame) + log₂(kích thước frame)</span><span>Kích thước bảng trang = số mục × kích thước một mục</span><span class="c">64 trang × 1024 B, 32 frame ⇒ luận lý 6 + 10 = 16 bit, vật lý 5 + 10 = 15 bit. 32 bit, trang 4 KB ⇒ 2²⁰ mục; mỗi mục 4 B ⇒ bảng trang 4 MB.</span></div>
+      <div class="formula"><span>EAT = (ε + x)·α + (ε + 2x)·(1 − α) = ε + (2 − α)·x</span><span class="c">ε: tìm trong TLB · x: một lần truy xuất bộ nhớ · α: hit ratio. Ví dụ ε = 20, x = 100, α = 0.8 ⇒ 20 + 1.2·100 = 140 ns (không có TLB: 2x = 200 ns).</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Phân đoạn (segmentation)</h3>
+      <p>Địa chỉ luận lý = (s, d). Bảng phân đoạn có <b>base</b> và <b>limit</b>; <b>STBR</b> trỏ tới bảng, <b>STLR</b> là số đoạn. Hợp lệ khi <b>s &lt; STLR</b> và <b>d &lt; limit</b> ⇒ địa chỉ vật lý = base + d; ngược lại trap. Đoạn có kích thước khác nhau ⇒ phân mảnh ngoại.</p>
+      <div class="ex"><span class="lbl">Ví dụ</span>Đoạn 2 có base 4300, limit 400: (2, 53) ⇒ 4353; (2, 420) ⇒ 420 ≥ 400 ⇒ lỗi.</div>
+    </div>
+  </article>
+
+  <!-- CHƯƠNG 8 -->
+  <article class="chap" id="c8">
+    <h2><span class="num">CHƯƠNG 8 · WEEK 13</span>Bộ nhớ ảo</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Tổng quan và demand paging</h3>
+        <ul class="tight">
+          <li><b>Bộ nhớ ảo</b>: xử lý tiến trình <b>không nạp toàn bộ</b> vào bộ nhớ. Ưu điểm: nhiều tiến trình hơn trong bộ nhớ, chạy được tiến trình <b>lớn hơn bộ nhớ thực</b>, nhẹ việc cho lập trình viên. Swap space: swap partition (Linux), <code>pagefile.sys</code> (Windows).</li>
+          <li>Hai kỹ thuật: <b>demand paging</b> và <b>demand segmentation</b>.</li>
+          <li>Truy xuất trang có valid bit = 0 ⇒ <b>page-fault trap</b> ⇒ <b>PFSR</b>: (1) chuyển tiến trình sang blocked; (2) đọc trang từ đĩa vào frame trống, CPU chạy tiến trình khác; (3) I/O xong, cập nhật bảng trang, chuyển tiến trình về ready.</li>
+          <li>Không còn frame trống ⇒ chọn <b>victim page</b>, ghi ra đĩa, rồi nạp trang cần vào.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Thay trang</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Giải thuật</th><th>Thay trang</th></tr></thead>
+          <tbody>
+            <tr><td><b>FIFO</b></td><td>nạp vào <b>sớm nhất</b>. Bị nghịch lý <b>Belady</b>: thêm frame mà lỗi trang lại tăng.</td></tr>
+            <tr><td><b>OPT</b></td><td>được dùng lại <b>trễ nhất</b> trong tương lai. Ít lỗi nhất, không cài được vì phải biết trước chuỗi.</td></tr>
+            <tr><td><b>LRU</b></td><td><b>lâu nhất chưa dùng</b> (thời điểm tham chiếu nhỏ nhất). Cần phần cứng hỗ trợ.</td></tr>
+          </tbody></table></div>
+        <div class="ex"><span class="lbl">Ví dụ (slide)</span><code>7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1</code>, 3 frame: FIFO <b>15</b>, LRU <b>12</b>, OPT <b>9</b> lỗi trang. Chuỗi Belady <code>1 2 3 4 1 2 5 1 2 3 4 5</code>: FIFO 3 frame 9 lỗi, 4 frame 10 lỗi.</div>
+        <p class="small muted">Đổi địa chỉ ra chuỗi trang: trang = địa chỉ div kích thước trang. Trang 100 B: 0432 → 4, 0201 → 2.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Cấp phát frame</h3>
+        <ul class="tight">
+          <li>Ít frame ⇒ nhiều page fault; nhiều frame ⇒ giảm mức đa chương.</li>
+          <li><b>Tĩnh</b>: cấp bằng nhau (m / n), <b>theo tỉ lệ</b>, theo độ ưu tiên. <b>Động</b>: page fault cao thì cấp thêm, thấp thì giảm bớt.</li>
+        </ul>
+        <div class="formula"><span>a_i = s_i / S × m   (S = Σ s_i)</span><span class="c">m = 62, s1 = 10, s2 = 127 ⇒ a1 = 10/137·62 ≈ 4, a2 = 127/137·62 ≈ 57.</span></div>
+      </div>
+      <div class="card">
+        <h3>Thrashing và working set</h3>
+        <ul class="tight">
+          <li><b>Thrashing</b>: trang của tiến trình bị hoán chuyển vào/ra liên tục, page fault rất cao. Xảy ra khi Σ kích thước <b>locality</b> &gt; bộ nhớ.</li>
+          <li><b>WS</b>: các trang dùng trong Δ tham chiếu gần nhất; <b>WSS</b> = số trang <b>khác nhau</b> trong WS. Δ nhỏ quá không phủ locality, lớn quá phủ nhiều locality.</li>
+          <li>D = Σ WSS_i. <b>D &gt; m ⇒ thrashing</b> ⇒ tạm dừng một tiến trình, thu hồi frame của nó.</li>
+        </ul>
+        <div class="ex"><span class="lbl">Ví dụ</span>Chuỗi <code>1 2 5 2 1 5 2 3 4 3 4 4 3</code>, Δ = 5. Tại t = 7 cửa sổ {5,2,1,5,2} ⇒ WSS = 3. Tại t = 13 cửa sổ {4,3,4,4,3} ⇒ WSS = 2.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="chap" id="meo">
+    <h2><span class="num">CHIẾN THUẬT</span>Mẹo làm 45 câu trong 30 phút</h2>
+    <div class="card">
+      <ul class="tight">
+        <li>Đi một lượt làm hết câu lý thuyết trước (mỗi câu 20–30 giây), đánh dấu câu tính toán để làm lượt hai. Bảng thay trang và Banker tốn 1–2 phút mỗi câu.</li>
+        <li>Câu hỏi “phát biểu SAI”, “KHÔNG phải” chiếm nhiều: gạch chân chữ in hoa trước khi đọc đáp án.</li>
+        <li>Phân biệt cặp dễ nhầm: <b>ngăn</b> và <b>tránh</b> deadlock; <b>phân mảnh nội</b> và <b>ngoại</b>; <b>dynamic linking</b> và <b>dynamic loading</b>; <b>có</b> deadlock và <b>có thể</b> deadlock; <b>PTBR/PTLR</b> và <b>STBR/STLR</b>.</li>
+        <li>Không bỏ trống: sai không trừ điểm.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ================= LUYỆN TẬP ================= -->
+<section class="view" id="v-luyentap" hidden>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="toolbar">
+      <div class="seg" id="chapSeg" role="group" aria-label="Lọc theo chương">
+        <button data-c="0" aria-pressed="true">Tất cả</button><button data-c="5" aria-pressed="false">C5 Đồng bộ</button><button data-c="6" aria-pressed="false">C6 Deadlock</button><button data-c="7" aria-pressed="false">C7 Bộ nhớ</button><button data-c="8" aria-pressed="false">C8 Bộ nhớ ảo</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="onlyWrong"> Chỉ câu đã sai</label>
+      <label class="chk"><input type="checkbox" id="onlyNew"> Chỉ câu chưa làm</label>
+      <button class="btn" id="shuffleBtn">Xáo trộn</button>
+      <button class="btn" id="newCalcBtn">Đổi số câu tính toán</button>
+      <button class="btn" id="resetBtn">Làm lại phần đang lọc</button>
+    </div>
+    <div class="scorebar"><span><b id="scRight">0</b> đúng</span><span><b id="scWrong">0</b> sai</span><span class="muted" id="scLeft"></span><div class="progress"><i id="scBar"></i></div></div>
+    <p class="small muted" style="margin:0">Mỗi chương có 4 câu tính toán sinh số ngẫu nhiên (gắn nhãn <span class="tag">Tính toán</span>). Kết quả các câu lý thuyết được lưu trên trình duyệt này.</p>
+  </div>
+  <div class="qlist" id="qlist"></div>
+</section>
+
+<!-- ================= KIỂM TRA THỬ ================= -->
+<section class="view" id="v-kiemtra" hidden>
+  <div id="exStart" class="card">
+    <h2>Đề kiểm tra thử</h2>
+    <ul class="tight">
+      <li><b>45 câu</b> trắc nghiệm một đáp án, thời gian <b>30 phút</b>. Hết giờ hệ thống tự nộp.</li>
+      <li>Phân bố: C5 Đồng bộ 12 câu, C6 Deadlock 11, C7 Quản lý bộ nhớ 11, C8 Bộ nhớ ảo 11. 13 câu tính toán, số liệu đổi mỗi lần tạo đề.</li>
+      <li>Thang điểm 10, mỗi câu 10/45 ≈ 0,22 điểm. Được đổi đáp án trước khi nộp. Đáp án và giải thích hiện sau khi nộp.</li>
+      <li>Đang làm dở mà tải lại trang thì đề và giờ vẫn được giữ.</li>
+    </ul>
+    <div class="toolbar"><button class="btn primary" id="startExam">Bắt đầu làm bài</button><span class="small muted" id="lastScore"></span></div>
+  </div>
+
+  <div id="exRun" hidden style="display:grid;gap:14px">
+    <div class="exambar">
+      <span class="timer" id="timer">30:00</span>
+      <span class="small muted"><b id="exDone">0</b>/45 câu đã chọn</span>
+      <span style="flex:1"></span>
+      <button class="btn primary" id="submitBtn">Nộp bài</button>
+      <div class="confirm" id="confirmBox"><span id="confirmMsg"></span><button class="btn danger" id="confirmYes">Nộp luôn</button><button class="btn" id="confirmNo">Làm tiếp</button></div>
+    </div>
+    <details class="card" open><summary style="cursor:pointer;font-weight:600">Phiếu trả lời (bấm số để nhảy tới câu)</summary><div class="sheet" id="sheet" style="margin-top:10px"></div></details>
+    <div class="qlist" id="exList"></div>
+    <div class="toolbar"><button class="btn primary" id="submitBtn2">Nộp bài</button></div>
+  </div>
+
+  <div id="exResult" hidden style="display:grid;gap:14px">
+    <div class="card" style="display:grid;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:end">
+        <div><div class="eyebrow">Điểm</div><div class="bigscore" id="rsScore">0</div></div>
+        <div class="statrow" id="rsStats"></div>
+      </div>
+      <div class="tablewrap"><table id="rsChap" style="max-width:560px"></table></div>
+      <div class="sheet" id="rsSheet"></div>
+      <div class="toolbar">
+        <label class="chk"><input type="checkbox" id="rsOnlyWrong"> Chỉ xem câu sai / bỏ trống</label>
+        <span style="flex:1"></span>
+        <button class="btn primary" id="newExam">Làm đề mới</button>
+      </div>
+    </div>
+    <div class="qlist" id="rsList"></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Tổng hợp từ slide IT007 UIT (Chương 5–8, 2024). Câu hỏi được soạn mới để luyện tập, không trùng ngân hàng đề cũ ở trang cuối kỳ.</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- tabs ---------- */
+const VIEWS=["lythuyet","luyentap","kiemtra"];
+function go(v){
+  if(!VIEWS.includes(v))v="lythuyet";
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v?"true":"false"));
+  store.set("it007qt-tab",v);
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.view);window.scrollTo({top:0})}));
+document.querySelectorAll(".toc a").forEach(a=>a.addEventListener("click",e=>{const t=document.getElementById(a.getAttribute("href").slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"})}}));
+
+/* =====================================================================
+   NGÂN HÀNG CÂU HỎI LÝ THUYẾT
+   c: chương · q: câu hỏi · o: 4 lựa chọn · a: chỉ số đáp án · e: giải thích
+   k: 1 = giữ nguyên thứ tự lựa chọn (không xáo)
+   ===================================================================== */
+const BANK=[
+/* ---------------- CHƯƠNG 5 ---------------- */
+{c:5,q:"Race condition là hiện tượng gì?",o:["Kết quả xử lý dữ liệu chia sẻ phụ thuộc vào thứ tự thực thi của các tiến trình cùng truy cập","Hai tiến trình chờ nhau mãi mãi để giải phóng tài nguyên","Tiến trình bị trì hoãn vô hạn do luôn có tiến trình ưu tiên cao hơn","Tiến trình liên tục kiểm tra điều kiện để vào vùng tranh chấp"],a:0,e:"Race condition: nhiều tiến trình cùng truy cập đồng thời dữ liệu chia sẻ và kết quả cuối cùng phụ thuộc thứ tự thực thi. Các lựa chọn còn lại lần lượt là deadlock, starvation và busy waiting."},
+{c:5,q:"Đoạn mã trong mỗi tiến trình có thao tác trên dữ liệu chia sẻ được gọi là gì?",o:["Entry section","Critical section","Remainder section","Exit section"],a:1,e:"Critical section (vùng tranh chấp) là phần mã truy cập dữ liệu chia sẻ. Entry/exit section là phần mã xin vào và rời CS."},
+{c:5,q:"Lệnh <code>count++</code> trong bài toán Producer–Consumer có thể gây race condition vì sao?",o:["Vì biến count là số thực","Vì lệnh được dịch thành nhiều lệnh máy (nạp, tăng, ghi) và có thể bị ngắt giữa chừng","Vì count được cấp phát trên stack riêng của mỗi tiến trình","Vì lệnh count++ luôn cần gọi hệ thống"],a:1,e:"count++ dịch thành: register = count; register = register + 1; count = register. Nếu Consumer xen vào giữa các lệnh này thì giá trị cuối có thể sai."},
+{c:5,q:"Biến chia sẻ count = 5. Producer thực hiện count++ và Consumer thực hiện count-- đồng thời, không đồng bộ. Giá trị nào KHÔNG thể là giá trị cuối của count?",o:["4","5","6","7"],a:3,e:"Tùy cách xen kẽ, count cuối có thể là 4 (ghi của Consumer sau cùng), 6 (ghi của Producer sau cùng) hoặc 5 (đúng). Không thể ra 7 vì chỉ có một lần tăng."},
+{c:5,q:"Tiến trình P0 đang thực thi ở remainder section nhưng vẫn khiến P1 không vào được vùng tranh chấp dù vùng này đang trống. Yêu cầu nào bị vi phạm?",o:["Mutual exclusion","Progress","Bounded waiting","Không yêu cầu nào"],a:1,e:"Progress: tiến trình tạm dừng bên ngoài CS không được ngăn cản tiến trình khác vào CS."},
+{c:5,q:"Yêu cầu nào của lời giải bài toán vùng tranh chấp giúp tránh tình trạng một tiến trình phải chờ vô hạn để vào CS?",o:["Mutual exclusion","Progress","Bounded waiting","Atomicity"],a:2,e:"Bounded waiting: mỗi tiến trình chỉ chờ một khoảng có giới hạn, không bị starvation."},
+{c:5,q:"Giải pháp kiểm tra luân phiên chỉ dùng biến <code>turn</code> cho 2 tiến trình có đặc điểm nào?",o:["Thỏa cả 3 yêu cầu","Thỏa mutual exclusion nhưng vi phạm progress","Vi phạm mutual exclusion","Không cần busy waiting"],a:1,e:"Hai tiến trình buộc phải luân phiên. Nếu P0 không muốn vào CS nhưng đang giữ lượt thì P1 không vào được dù CS trống ⇒ vi phạm progress."},
+{c:5,q:"Trong giải pháp Peterson, tiến trình Pi (tiến trình còn lại là Pj) đứng chờ ở entry section khi nào?",o:["flag[i] == true && turn == i","flag[j] == true && turn == j","flag[j] == false || turn == i","flag[i] == false && turn == j"],a:1,e:"Entry section: flag[i] = true; turn = j; while (flag[j] && turn == j); Pi chỉ chờ khi Pj cũng muốn vào và đang tới lượt Pj."},
+{c:5,q:"Giải pháp Peterson thuộc nhóm nào?",o:["Busy waiting, dựa trên phần mềm","Busy waiting, dựa trên phần cứng","Sleep & Wakeup, cần hỗ trợ của HĐH","Sleep & Wakeup, dựa trên ngôn ngữ lập trình"],a:0,e:"Peterson chỉ dùng biến chia sẻ turn và flag, không cần lệnh đặc biệt hay HĐH, và tiến trình phải lặp kiểm tra (busy waiting)."},
+{c:5,q:"Trong giải thuật Bakery, hai tiến trình nhận được cùng một số thì tiến trình nào được vào vùng tranh chấp trước?",o:["Tiến trình có chỉ số (PID) nhỏ hơn","Tiến trình đến trước","Tiến trình có độ ưu tiên cao hơn","Chọn ngẫu nhiên"],a:0,e:"Bakery so sánh cặp (số, chỉ số tiến trình): số nhỏ hơn vào trước; nếu trùng số thì chỉ số nhỏ hơn vào trước."},
+{c:5,q:"Tại sao giải pháp Peterson có thể không đúng trên kiến trúc máy tính hiện đại?",o:["Vì không hỗ trợ quá 2 tiến trình","Vì bộ xử lý hoặc trình biên dịch có thể sắp xếp lại thứ tự các lệnh độc lập","Vì biến turn không được khai báo volatile","Vì cần cấm ngắt trước khi vào CS"],a:1,e:"Lệnh flag[i] = true và turn = j có thể bị đổi thứ tự, khiến cả hai tiến trình cùng vào CS. Khắc phục bằng memory barrier."},
+{c:5,q:"Giải pháp cấm ngắt (disable interrupt) để vào vùng tranh chấp chỉ đảm bảo đúng trong trường hợp nào?",o:["Hệ thống đa xử lý","Hệ thống đơn xử lý","Hệ thống phân tán","Hệ thống có bộ nhớ ảo"],a:1,e:"Trên máy nhiều CPU, cấm ngắt chỉ có tác dụng trên CPU đang chạy lệnh; CPU khác vẫn truy cập dữ liệu chia sẻ được."},
+{c:5,q:"Đặc điểm quan trọng nhất của lệnh TestAndSet là gì?",o:["Được thực thi đơn nguyên (atomic), không bị ngắt giữa chừng","Không cần biến chia sẻ","Luôn đảm bảo bounded waiting","Chỉ chạy ở user mode"],a:0,e:"TestAndSet đọc giá trị cũ và gán true trong một thao tác atomic, nhờ vậy chỉ một tiến trình thấy lock = false."},
+{c:5,q:"Giải pháp <code>while (TestAndSet(&lock)); CS; lock = false;</code> KHÔNG đảm bảo yêu cầu nào?",o:["Mutual exclusion","Progress","Bounded waiting","Cả ba đều được đảm bảo"],a:2,e:"Tiến trình vừa ra có thể lại giành lock ngay, tiến trình khác có thể chờ mãi ⇒ không đảm bảo bounded waiting."},
+{c:5,q:"<code>compare_and_swap(&value, expected, new_value)</code> hoạt động như thế nào?",o:["Luôn gán value = new_value và trả về true","Chỉ gán value = new_value khi value == expected; luôn trả về giá trị cũ của value","Hoán đổi giá trị của expected và new_value","Chỉ gán khi value != expected"],a:1,e:"CAS là lệnh atomic: so sánh value với expected, bằng thì gán new_value; luôn trả về giá trị ban đầu của value."},
+{c:5,q:"Khóa mutex có <code>acquire()</code> cài đặt bằng vòng lặp chờ <code>while(!available);</code> còn được gọi là gì?",o:["Semaphore nhị phân","Spinlock","Monitor","Critical region"],a:1,e:"Tiến trình “quay vòng” chờ khóa nên gọi là spinlock. Ưu điểm: không tốn chuyển ngữ cảnh, phù hợp khi khóa chỉ giữ trong thời gian ngắn."},
+{c:5,q:"Phát biểu nào ĐÚNG về semaphore?",o:["Semaphore là biến số thực","wait(S) làm tăng S","Semaphore chỉ được truy xuất qua hai thao tác đơn nguyên wait và signal","signal(S) luôn đánh thức một tiến trình"],a:2,e:"Semaphore là biến nguyên, chỉ truy cập bằng wait (giảm) và signal (tăng). signal chỉ đánh thức khi có tiến trình đang chờ (S ≤ 0 sau khi tăng)."},
+{c:5,q:"Semaphore S đang có giá trị −4. Ý nghĩa là gì?",o:["Còn 4 lượt wait không bị block","Có 4 tiến trình đang chờ trên S","Có 5 tiến trình đang chờ trên S","Semaphore bị lỗi"],a:1,e:"S < 0 thì |S| là số tiến trình đang bị block trong hàng đợi của S."},
+{c:5,q:"Semaphore dùng để đảm bảo loại trừ tương hỗ cho vùng tranh chấp thường được khởi tạo bằng bao nhiêu?",o:["0","1","Số tiến trình","−1"],a:1,e:"mutex = 1: tiến trình đầu tiên wait thì mutex = 0 và vào CS; tiến trình sau wait thì mutex âm và bị block."},
+{c:5,q:"Muốn câu lệnh A (trong P1) luôn được thực hiện trước câu lệnh B (trong P2), dùng semaphore s như thế nào?",o:["s = 1; P1: A; wait(s) · P2: signal(s); B","s = 0; P1: A; signal(s) · P2: wait(s); B","s = 0; P1: wait(s); A · P2: B; signal(s)","s = 1; P1: signal(s); A · P2: wait(s); B"],a:1,e:"Khởi tạo 0 để B phải chờ; A xong gọi signal(s) cho phép B chạy."},
+{c:5,q:"Một tiến trình viết nhầm <code>signal(mutex); CS; wait(mutex);</code> với mutex = 1. Hậu quả là gì?",o:["Deadlock ngay lập tức","Nhiều tiến trình có thể cùng ở trong vùng tranh chấp","Tiến trình không bao giờ vào được CS","Không ảnh hưởng gì"],a:1,e:"signal trước làm mutex tăng lên 2, nhiều tiến trình cùng vượt qua ⇒ vi phạm loại trừ tương hỗ."},
+{c:5,q:"Một tiến trình viết nhầm <code>wait(mutex); CS; wait(mutex);</code> với mutex = 1. Hậu quả là gì?",o:["Vi phạm loại trừ tương hỗ","Tiến trình đó và các tiến trình sau bị block mãi (deadlock)","Không ảnh hưởng gì","Chỉ làm chậm hệ thống"],a:1,e:"Lần wait thứ hai làm mutex = −1, tiến trình tự block và không ai signal ⇒ deadlock."},
+{c:5,q:"Cài đặt semaphore không busy waiting: <code>wait(S){ S.value--; if (S.value &lt; 0){ thêm P vào S.list; block(); } }</code>. Lệnh <code>block()</code> làm gì?",o:["Chuyển tiến trình từ running sang waiting (blocked)","Chuyển tiến trình từ waiting sang ready","Kết thúc tiến trình","Tạm dừng toàn bộ hệ thống"],a:0,e:"block() tạm dừng tiến trình gọi nó; wakeup(P) đưa P từ waiting về ready."},
+{c:5,q:"Đoạn mã cài đặt chính các thao tác wait(S) và signal(S) phải được đảm bảo điều gì?",o:["Chạy ở user mode","Thực thi đơn nguyên, vì bản thân chúng cũng là vùng tranh chấp","Có thể bị ngắt bất cứ lúc nào","Phải dùng monitor"],a:1,e:"wait/signal cùng thao tác trên S nên là vùng tranh chấp: đơn CPU dùng cấm ngắt, đa CPU dùng spinlock hoặc lệnh atomic (busy waiting rất ngắn)."},
+{c:5,q:"Bài toán bounded-buffer với buffer n ô dùng 3 semaphore mutex, empty, full. Giá trị khởi tạo đúng là gì?",o:["mutex = 1, empty = n, full = 0","mutex = 0, empty = 0, full = n","mutex = 1, empty = 0, full = n","mutex = n, empty = 1, full = 0"],a:0,e:"empty đếm ô trống (ban đầu n), full đếm ô có dữ liệu (ban đầu 0), mutex = 1 bảo vệ buffer."},
+{c:5,q:"Trong bài toán bounded-buffer, Producer gọi <code>wait(mutex)</code> TRƯỚC <code>wait(empty)</code>. Điều gì có thể xảy ra?",o:["Consumer đọc buffer rỗng","Deadlock khi buffer đầy","Producer ghi đè dữ liệu","Không có vấn đề gì"],a:1,e:"Buffer đầy: Producer giữ mutex rồi block ở empty; Consumer cần mutex để lấy hàng nên cũng block ⇒ deadlock."},
+{c:5,q:"Readers–Writers ưu tiên Reader: semaphore <code>mutex</code> dùng để làm gì?",o:["Loại trừ tương hỗ giữa các Writer","Bảo vệ biến readcount","Cho phép Writer đánh thức Reader","Đếm số Writer đang chờ"],a:1,e:"readcount++ và readcount-- là vùng tranh chấp giữa các Reader nên được bảo vệ bằng mutex. rw_mutex mới dùng cho Writer."},
+{c:5,q:"Trong bài toán Readers–Writers ưu tiên Reader, tiến trình nào có thể bị starvation?",o:["Reader","Writer","Cả hai","Không ai"],a:1,e:"Chỉ cần còn Reader đang đọc thì Reader mới vẫn vào được; Writer có thể chờ mãi."},
+{c:5,q:"Reader gọi <code>wait(rw_mutex)</code> trong trường hợp nào?",o:["Mọi Reader đều gọi","Chỉ khi readcount == 1 sau khi tăng (Reader đầu tiên)","Chỉ khi readcount == 0 sau khi giảm","Khi có Writer đang chờ"],a:1,e:"Reader đầu tiên khóa rw_mutex để chặn Writer; Reader cuối cùng (readcount == 0) gọi signal(rw_mutex)."},
+{c:5,q:"Bài toán Dining-Philosophers: mỗi triết gia làm <code>wait(chopstick[i]); wait(chopstick[(i+1)%5]);</code>. Vấn đề có thể xảy ra là gì?",o:["Vi phạm loại trừ tương hỗ trên đũa","Deadlock khi cả 5 người cùng cầm đũa trái","Không có vấn đề","Một triết gia ăn bằng 3 chiếc đũa"],a:1,e:"Cả 5 cùng cầm đũa bên trái thì ai cũng chờ đũa bên phải ⇒ chờ vòng tròn ⇒ deadlock."},
+{c:5,q:"Cách nào sau đây KHÔNG giúp tránh deadlock trong bài toán Dining-Philosophers?",o:["Cho tối đa 4 triết gia ngồi vào bàn","Chỉ cầm đũa khi cả hai chiếc đều sẵn sàng","Triết gia lẻ cầm đũa trái trước, triết gia chẵn cầm đũa phải trước","Tất cả triết gia cùng cầm đũa phải trước rồi mới cầm đũa trái"],a:3,e:"Mọi người cùng cầm một phía trước (trái hay phải) vẫn tạo được chu trình chờ. Ba cách còn lại đều phá chu trình."},
+{c:5,q:"Phát biểu nào ĐÚNG về monitor?",o:["Nhiều tiến trình có thể cùng hoạt động bên trong monitor","Biến cục bộ của monitor có thể được truy cập trực tiếp từ bên ngoài","Tại một thời điểm chỉ có một tiến trình hoạt động trong monitor","Monitor không thể được hiện thực bằng semaphore"],a:2,e:"Monitor tự đảm bảo loại trừ tương hỗ: chỉ một tiến trình active bên trong; biến cục bộ chỉ truy cập qua thủ tục của monitor; có thể hiện thực bằng semaphore."},
+{c:5,q:"Gọi <code>x.signal()</code> trên biến điều kiện x của monitor khi KHÔNG có tiến trình nào đang chờ trên x thì sao?",o:["Giá trị của x tăng lên 1","Không có tác dụng gì","Tiến trình gọi bị block","Gây lỗi"],a:1,e:"Biến điều kiện không lưu giá trị đếm: signal khi không ai chờ thì mất. Đây là điểm khác với semaphore (signal luôn tăng S)."},
+{c:5,q:"Biến điều kiện (condition variable) được khai báo trong monitor nhằm mục đích gì?",o:["Đếm số tiến trình trong hệ thống","Cho phép tiến trình tạm chờ bên trong monitor cho đến khi điều kiện thỏa","Lưu dữ liệu chia sẻ","Thay thế cho thủ tục của monitor"],a:1,e:"x.wait() đưa tiến trình vào hàng đợi của x và nhả monitor; x.signal() phục hồi một tiến trình đang chờ trên x."},
+{c:5,q:"Với critical region <code>region v when B do S;</code>, phát biểu nào ĐÚNG?",o:["Trong khi S thực thi, không tiến trình nào khác truy xuất được biến v","B là câu lệnh được thực thi trước S","v có thể được truy xuất từ bất kỳ đâu trong chương trình","Nếu B sai thì S vẫn được thực thi"],a:0,e:"Biến chia sẻ v chỉ truy xuất được trong region; nếu B sai, tiến trình chờ đến khi B đúng mới thực thi S."},
+{c:5,q:"Tiến trình ưu tiên cao H phải chờ khóa đang bị tiến trình ưu tiên thấp L giữ, trong khi tiến trình ưu tiên trung bình M lại chiếm CPU của L. Hiện tượng này là gì và giải quyết thế nào?",o:["Deadlock, giải bằng Banker","Priority inversion, giải bằng priority inheritance","Starvation, giải bằng aging","Race condition, giải bằng mutex"],a:1,e:"Nghịch đảo ưu tiên. Priority inheritance: L tạm được nâng lên mức ưu tiên của H cho đến khi nhả khóa, nên M không chen vào được."},
+{c:5,q:"Đâu là điểm khác nhau cơ bản giữa nhóm Busy waiting và nhóm Sleep & Wakeup?",o:["Busy waiting không đảm bảo mutual exclusion","Sleep & Wakeup cần sự hỗ trợ của hệ điều hành để block/đánh thức tiến trình","Busy waiting chỉ dùng được với 2 tiến trình","Sleep & Wakeup luôn chạy nhanh hơn"],a:1,e:"Sleep & Wakeup (semaphore, monitor) nhờ HĐH block tiến trình nên không tốn CPU khi chờ; busy waiting lặp kiểm tra liên tục."},
+{c:5,q:"Semaphore nhị phân (binary semaphore) khác semaphore đếm (counting semaphore) ở điểm nào?",o:["Chỉ nhận giá trị 0 hoặc 1","Không cần thao tác wait","Có thể nhận giá trị thực","Không thể dùng cho loại trừ tương hỗ"],a:0,e:"Binary semaphore chỉ có giá trị 0/1, tác dụng như khóa mutex. Có thể dùng counting semaphore để hiện thực binary semaphore và ngược lại."},
+
+/* ---------------- CHƯƠNG 6 ---------------- */
+{c:6,q:"Một tiến trình được gọi là bị deadlock khi nào?",o:["Nó chờ một sự kiện sẽ không bao giờ xảy ra","Nó có độ ưu tiên thấp nhất","Nó chiếm CPU quá lâu","Nó bị chuyển ra bộ nhớ phụ"],a:0,e:"Định nghĩa trong slide: tiến trình bị deadlock nếu đang đợi một sự kiện mà sẽ không bao giờ xảy ra."},
+{c:6,q:"Deadlock chỉ có thể xảy ra khi các điều kiện cần xảy ra như thế nào?",o:["Ít nhất một trong 4 điều kiện","Ít nhất hai trong 4 điều kiện","Cả 4 điều kiện đồng thời","Chỉ cần circular wait"],a:2,e:"Mutual exclusion, hold and wait, no preemption, circular wait phải đồng thời xảy ra."},
+{c:6,q:"“Một tiến trình đang giữ ít nhất một tài nguyên và đợi thêm tài nguyên do tiến trình khác giữ” là điều kiện nào?",o:["Mutual exclusion","Hold and wait","No preemption","Circular wait"],a:1,e:"Hold and wait: vừa giữ vừa chờ."},
+{c:6,q:"“Tài nguyên không thể bị thu hồi mà chỉ được tiến trình đang giữ tự trả lại” là điều kiện nào?",o:["Mutual exclusion","Hold and wait","No preemption","Circular wait"],a:2,e:"No preemption: không lấy lại được tài nguyên."},
+{c:6,q:"Cách ngăn điều kiện circular wait là gì?",o:["Yêu cầu tất cả tài nguyên cần thiết một lần","Gán thứ tự cho mọi loại tài nguyên và chỉ yêu cầu theo thứ tự tăng dần","Thu hồi tài nguyên của tiến trình đang chờ","Cho phép chia sẻ mọi tài nguyên"],a:1,e:"Đánh số tài nguyên, xin theo thứ tự tăng dần thì không thể tạo chu trình. Lựa chọn A là ngăn hold and wait, C là ngăn no preemption."},
+{c:6,q:"Ngăn điều kiện hold and wait bằng cách bắt tiến trình xin tất cả tài nguyên một lần có nhược điểm gì?",o:["Gây race condition","Hiệu suất sử dụng tài nguyên thấp và có thể gây starvation","Không ngăn được deadlock","Cần thuật toán Banker"],a:1,e:"Tài nguyên bị giữ lâu dù chưa dùng tới; tiến trình cần nhiều tài nguyên phổ biến có thể chờ mãi."},
+{c:6,q:"Vì sao thường không ngăn deadlock bằng cách phá điều kiện mutual exclusion?",o:["Vì có những tài nguyên bản chất không thể chia sẻ, ví dụ máy in","Vì sẽ làm tăng số tiến trình","Vì cần thuật toán phát hiện chu trình","Vì HĐH không biết tài nguyên nào đang được dùng"],a:0,e:"Tài nguyên chia sẻ được (file chỉ đọc) thì không cần; tài nguyên không chia sẻ được (printer) thì không làm được."},
+{c:6,q:"Trong đồ thị cấp phát tài nguyên (RAG), cạnh Pi → Rj nghĩa là gì?",o:["Rj đã được cấp cho Pi","Pi đang yêu cầu một thực thể của Rj","Pi đang chờ tiến trình Rj","Pi đã giải phóng Rj"],a:1,e:"Cạnh từ tiến trình tới tài nguyên là cạnh yêu cầu; cạnh từ tài nguyên tới tiến trình (Rj → Pi) là cạnh cấp phát."},
+{c:6,q:"RAG có chu trình và mỗi loại tài nguyên trên chu trình chỉ có MỘT thực thể. Kết luận nào đúng?",o:["Chắc chắn có deadlock","Có thể có deadlock","Chắc chắn không có deadlock","Hệ thống ở trạng thái an toàn"],a:0,e:"Một thực thể mỗi loại: có chu trình ⇔ có deadlock."},
+{c:6,q:"RAG có chu trình nhưng có loại tài nguyên trên chu trình có NHIỀU thực thể. Kết luận nào đúng?",o:["Chắc chắn có deadlock","Có thể có hoặc không có deadlock","Chắc chắn không có deadlock","Đồ thị bị vẽ sai"],a:1,e:"Một thực thể khác của tài nguyên có thể đang được tiến trình ngoài chu trình giữ và sắp trả lại, nên chỉ là có thể deadlock."},
+{c:6,q:"Đồ thị wait-for được dùng trong trường hợp nào?",o:["Tránh deadlock khi mỗi loại tài nguyên có nhiều thực thể","Phát hiện deadlock khi mỗi loại tài nguyên chỉ có một thực thể","Ngăn deadlock bằng cách đánh số tài nguyên","Phục hồi deadlock bằng rollback"],a:1,e:"Wait-for graph thu gọn từ RAG (bỏ đỉnh tài nguyên). Có chu trình ⇔ có deadlock khi mỗi loại có 1 thực thể."},
+{c:6,q:"Trong đồ thị wait-for, cạnh Pi → Pj nghĩa là gì?",o:["Pi đang giữ tài nguyên mà Pj cần","Pi đang chờ tài nguyên mà Pj đang giữ","Pi được tạo ra bởi Pj","Pi và Pj dùng chung một tài nguyên"],a:1,e:"Pi chờ Pj nhả tài nguyên."},
+{c:6,q:"Phát biểu nào ĐÚNG về trạng thái an toàn?",o:["Unsafe chắc chắn dẫn đến deadlock","Safe thì không có deadlock","Deadlock là trạng thái an toàn đặc biệt","Trạng thái an toàn không phụ thuộc yêu cầu tối đa của tiến trình"],a:1,e:"Safe ⇒ tồn tại chuỗi an toàn ⇒ không deadlock. Unsafe chỉ có thể dẫn đến deadlock. Deadlock là một phần của unsafe."},
+{c:6,q:"Phương pháp tránh deadlock (avoidance) yêu cầu điều gì?",o:["Phá một trong 4 điều kiện cần","Tiến trình khai báo trước số lượng tối đa mỗi loại tài nguyên cần dùng","Định kỳ tìm chu trình trong đồ thị wait-for","Bỏ qua deadlock"],a:1,e:"Có thông tin tối đa (Max) thì hệ thống mới kiểm tra được cấp phát có đưa về trạng thái không an toàn hay không."},
+{c:6,q:"Trong giải thuật Banker, ma trận Need được tính thế nào?",o:["Need = Max + Allocation","Need = Max − Allocation","Need = Available − Allocation","Need = Allocation − Max"],a:1,e:"Need là số tài nguyên tiến trình còn có thể yêu cầu thêm."},
+{c:6,q:"Theo Banker, khi tiến trình Pi gửi yêu cầu Request_i > Need_i thì hệ thống làm gì?",o:["Cấp ngay","Cho Pi chờ","Báo lỗi vì Pi đã vượt quá yêu cầu tối đa khai báo","Chạy giải thuật phát hiện deadlock"],a:2,e:"Bước 1 của giải thuật yêu cầu tài nguyên: Request ≤ Need, nếu không là lỗi."},
+{c:6,q:"Theo Banker, Request_i ≤ Need_i nhưng Request_i > Available. Hệ thống làm gì?",o:["Báo lỗi","Pi phải chờ vì chưa đủ tài nguyên","Cấp một phần","Thu hồi tài nguyên của tiến trình khác"],a:1,e:"Bước 2: không đủ tài nguyên sẵn có thì Pi chờ."},
+{c:6,q:"Theo Banker, yêu cầu hợp lệ và đủ tài nguyên, nhưng giả định cấp xong thì trạng thái mới không an toàn. Hệ thống làm gì?",o:["Vẫn cấp vì đủ tài nguyên","Không cấp, Pi chờ và khôi phục trạng thái cũ","Chấm dứt Pi","Báo lỗi"],a:1,e:"Tránh deadlock nghĩa là không bao giờ đi vào trạng thái không an toàn."},
+{c:6,q:"Giải thuật Banker thích hợp cho trường hợp nào?",o:["Mỗi loại tài nguyên chỉ có một thực thể","Mỗi loại tài nguyên có nhiều thực thể","Hệ thống không biết nhu cầu tối đa","Hệ thống chỉ có một tiến trình"],a:1,e:"Một thực thể mỗi loại thì dùng giải thuật trên RAG; nhiều thực thể dùng Banker."},
+{c:6,q:"Giải thuật phát hiện deadlock (nhiều thực thể) khác kiểm tra an toàn của Banker ở điểm nào?",o:["Dùng ma trận Request (yêu cầu hiện tại) thay cho Need","Không dùng Allocation","Không dùng Available","Chỉ xét một tiến trình"],a:0,e:"Phát hiện dùng Request; tiến trình có Finish[i] = false sau khi chạy xong giải thuật là tiến trình bị deadlock. Độ phức tạp O(m·n²)."},
+{c:6,q:"Phương pháp nào cho phép deadlock xảy ra rồi mới xử lý?",o:["Ngăn deadlock","Tránh deadlock","Phát hiện và phục hồi","Bỏ qua deadlock"],a:2,e:"Phát hiện và phục hồi chấp nhận deadlock xảy ra."},
+{c:6,q:"Đa số hệ điều hành như UNIX, Windows chọn cách xử lý deadlock nào?",o:["Ngăn deadlock","Tránh deadlock bằng Banker","Phát hiện và phục hồi","Bỏ qua, xem như deadlock không xảy ra"],a:3,e:"Chi phí phòng tránh cao, deadlock hiếm ⇒ bỏ qua."},
+{c:6,q:"Khi phục hồi bằng cách chấm dứt tiến trình, cách làm hiệu quả theo slide là gì?",o:["Chấm dứt tất cả tiến trình trong hệ thống","Chấm dứt lần lượt từng tiến trình cho đến khi không còn deadlock","Chấm dứt tiến trình có PID lớn nhất","Khởi động lại máy"],a:1,e:"Sau mỗi lần chấm dứt, chạy lại giải thuật phát hiện để xem còn deadlock không."},
+{c:6,q:"Yếu tố nào KHÔNG được dùng để chọn tiến trình cần chấm dứt khi phục hồi deadlock?",o:["Độ ưu tiên của tiến trình","Thời gian đã thực thi và thời gian còn lại","Tài nguyên tiến trình đã dùng và còn cần","Tên file thực thi của tiến trình"],a:3,e:"Slide liệt kê: độ ưu tiên, thời gian đã chạy và còn lại, loại tài nguyên đã dùng, tài nguyên cần thêm, số tiến trình cần chấm dứt, tiến trình tương tác hay batch."},
+{c:6,q:"Khi phục hồi bằng cách lấy lại tài nguyên, cần chú ý vấn đề nào để tránh starvation?",o:["Không để một tiến trình luôn bị chọn làm nạn nhân mỗi khi deadlock","Luôn chọn tiến trình có độ ưu tiên thấp nhất","Không rollback tiến trình","Cấp thêm tài nguyên mới"],a:0,e:"Ba vấn đề: chọn nạn nhân, rollback về trạng thái an toàn, và tránh starvation (một tiến trình bị lấy lại mãi)."},
+{c:6,q:"P0 thực hiện <code>wait(S); wait(Q);</code>, P1 thực hiện <code>wait(Q); wait(S);</code> với S = Q = 1. Kết luận nào đúng?",o:["Chắc chắn deadlock","Có thể deadlock tùy thứ tự thực thi","Không bao giờ deadlock","Vi phạm mutual exclusion"],a:1,e:"Nếu P0 lấy S rồi P1 lấy Q trước khi P0 lấy Q thì deadlock; nếu một tiến trình chạy xong cả hai lệnh trước thì không."},
+{c:6,q:"Khác biệt giữa deadlock và starvation là gì?",o:["Starvation chỉ xảy ra khi có chu trình chờ","Với starvation, tiến trình vẫn có thể được phục vụ nếu hệ thống thay đổi ưu tiên; với deadlock, các tiến trình chờ nhau mãi","Deadlock chỉ xảy ra với 1 tiến trình","Hai khái niệm giống nhau"],a:1,e:"Starvation: trì hoãn vô hạn định vì hệ thống luôn ưu tiên tiến trình khác. Deadlock: chờ sự kiện không bao giờ xảy ra."},
+{c:6,q:"Trạng thái cấp phát tài nguyên được xác định dựa trên những gì?",o:["Số tài nguyên còn lại, số đã cấp phát và yêu cầu tối đa của các tiến trình","Chỉ số tài nguyên còn lại","Thời gian chạy của tiến trình","Độ ưu tiên của tiến trình"],a:0,e:"Available, Allocation và Max."},
+{c:6,q:"Chuỗi &lt;P1, P2, …, Pn&gt; được gọi là an toàn khi nào?",o:["Mỗi Pi được thỏa bởi tài nguyên hiện có cộng với tài nguyên mà các Pj (j &lt; i) đang giữ","Các tiến trình được sắp theo PID","Mỗi Pi không giữ tài nguyên nào","Tổng Need nhỏ hơn Available"],a:0,e:"Định nghĩa chuỗi an toàn trong slide."},
+{c:6,q:"Ngăn điều kiện no preemption: tiến trình A đang giữ tài nguyên và yêu cầu thêm nhưng chưa được đáp ứng. Hệ thống làm gì?",o:["Cho A tiếp tục giữ và chờ","Thu hồi các tài nguyên A đang giữ","Chấm dứt mọi tiến trình khác","Cấp tài nguyên ảo cho A"],a:1,e:"A phải trả lại tài nguyên đang giữ (hoặc hệ thống lấy tài nguyên từ tiến trình đang chờ khác để cấp cho A)."},
+{c:6,q:"Một hệ thống có 3 ổ băng từ và 2 tiến trình, mỗi tiến trình cần tối đa 2 ổ. Hệ thống có thể deadlock không?",o:["Có, luôn luôn","Không, vì 2·(2 − 1) + 1 = 3 ≤ 3","Có, nếu cả hai cùng xin 1 ổ","Không đủ dữ kiện"],a:1,e:"Dù mỗi tiến trình giữ 1 ổ thì vẫn còn 1 ổ để một tiến trình hoàn tất và trả lại."},
+
+/* ---------------- CHƯƠNG 7 ---------------- */
+{c:7,q:"Mục tiêu của quản lý bộ nhớ theo slide là gì?",o:["Nạp càng nhiều tiến trình vào bộ nhớ càng tốt (gia tăng mức độ đa chương)","Giảm số lượng tiến trình trong bộ nhớ","Chỉ cho một tiến trình chạy tại một thời điểm","Loại bỏ hoàn toàn bộ nhớ phụ"],a:0,e:"Quản lý bộ nhớ phân phối, sắp xếp tiến trình trong bộ nhớ hiệu quả, mục tiêu nạp được nhiều tiến trình nhất."},
+{c:7,q:"Yêu cầu nào KHÔNG thuộc các yêu cầu đối với việc quản lý bộ nhớ?",o:["Tái định vị (relocation)","Bảo vệ (protection)","Chia sẻ (sharing)","Định thời CPU (scheduling)"],a:3,e:"Các yêu cầu: cấp phát, tái định vị, bảo vệ, chia sẻ, kết gán địa chỉ luận lý vào địa chỉ thực. Định thời CPU thuộc chương 4."},
+{c:7,q:"Địa chỉ do CPU sinh ra khi thực thi chương trình được gọi là gì?",o:["Địa chỉ vật lý","Địa chỉ luận lý (địa chỉ ảo)","Địa chỉ tuyệt đối","Địa chỉ đĩa"],a:1,e:"CPU tạo địa chỉ luận lý; MMU chuyển thành địa chỉ vật lý."},
+{c:7,q:"Thành phần phần cứng nào thực hiện ánh xạ địa chỉ luận lý sang địa chỉ vật lý lúc thực thi?",o:["Loader","Linker","MMU (memory management unit)","DMA"],a:2,e:"MMU dịch địa chỉ ở thời điểm chạy."},
+{c:7,q:"Bộ phận nào kết hợp các object module thành một file nhị phân khả thực thi (load module)?",o:["Compiler","Linker","Loader","MMU"],a:1,e:"Linker tạo load module; loader nạp load module vào bộ nhớ chính."},
+{c:7,q:"Chương trình .COM của MS-DOS được kết gán địa chỉ tại thời điểm nào?",o:["Compile time","Load time","Execution time","Link time động"],a:0,e:"Biết trước địa chỉ nạp nên sinh mã tuyệt đối lúc biên dịch; đổi địa chỉ nạp thì phải biên dịch lại."},
+{c:7,q:"Kết gán địa chỉ tại thời điểm thực thi (execution time) đòi hỏi điều gì?",o:["Phải biên dịch lại khi đổi vị trí","Sự hỗ trợ của phần cứng (thanh ghi nền, MMU)","Phải nạp lại chương trình","Chương trình phải nhỏ hơn 64 KB"],a:1,e:"Tiến trình có thể di chuyển trong bộ nhớ khi đang chạy nên cần phần cứng dịch địa chỉ."},
+{c:7,q:"Kết gán tại load time có khuyết điểm gì?",o:["Phải biên dịch lại khi địa chỉ nạp thay đổi","Phải nạp lại chương trình nếu địa chỉ nền thay đổi","Cần MMU","Không chạy được trên máy nhiều CPU"],a:1,e:"Compiler sinh mã khả tái định vị; địa chỉ thực tính lúc nạp, đổi chỗ thì nạp lại."},
+{c:7,q:"Ưu điểm của dynamic linking là gì?",o:["Không cần hỗ trợ của hệ điều hành","Các tiến trình dùng chung một bản thư viện trong bộ nhớ; nâng cấp thư viện không cần biên dịch lại chương trình","Mọi thủ tục được nạp sẵn khi khởi động","Loại bỏ phân mảnh nội"],a:1,e:"Chia sẻ mã: external module chỉ nạp một lần. Dynamic linking cần HĐH hỗ trợ."},
+{c:7,q:"Phát biểu nào ĐÚNG về dynamic loading?",o:["Cần hỗ trợ đặc biệt từ hệ điều hành","Thủ tục chỉ được nạp vào bộ nhớ khi được gọi đến","Mọi thủ tục được nạp ngay khi chương trình bắt đầu","Chỉ dùng cho thư viện hệ thống"],a:1,e:"Hiệu quả khi có nhiều mã ít dùng (xử lý lỗi). Người dùng tự thiết kế; HĐH chỉ cung cấp thư viện hỗ trợ."},
+{c:7,q:"Trong cơ chế fixed partitioning, chương trình lớn hơn kích thước partition thì phải làm gì?",o:["Dùng cơ chế overlay","Chia thành nhiều tiến trình","Không thể chạy","Tự động chuyển sang phân trang"],a:0,e:"Slide: nếu chương trình có kích thước lớn hơn partition thì phải dùng cơ chế overlay."},
+{c:7,q:"Cơ chế fixed partitioning gây ra loại phân mảnh nào?",o:["Phân mảnh nội","Phân mảnh ngoại","Cả hai","Không có phân mảnh"],a:0,e:"Tiến trình nhỏ hơn partition thì phần dư trong partition bị lãng phí."},
+{c:7,q:"Cơ chế dynamic partitioning gây ra loại phân mảnh nào?",o:["Phân mảnh nội","Phân mảnh ngoại","Không có phân mảnh","Chỉ phân mảnh trên đĩa"],a:1,e:"Cấp đúng kích thước nên không dư bên trong, nhưng các lỗ trống nhỏ rải rác giữa các tiến trình."},
+{c:7,q:"Tổng vùng trống đủ cho một yêu cầu nhưng các vùng này không liên tục nên không cấp được. Đây là hiện tượng gì và cách khắc phục?",o:["Phân mảnh nội; dùng best-fit","Phân mảnh ngoại; dùng kết khối (compaction) hoặc phân trang","Thrashing; dùng working set","Deadlock; dùng Banker"],a:1,e:"Kết khối dời các tiến trình để gom vùng trống thành một khối liên tục lớn."},
+{c:7,q:"Kết khối (compaction) chỉ thực hiện được khi nào?",o:["Địa chỉ được kết gán lúc biên dịch","Địa chỉ được kết gán động lúc thực thi (tái định vị được)","Hệ thống dùng fixed partitioning","Không có tiến trình nào đang chạy"],a:1,e:"Dời tiến trình đi chỗ khác chỉ được khi địa chỉ được dịch lúc chạy."},
+{c:7,q:"Chiến lược cấp phát nào chọn vùng trống nhỏ nhất vừa đủ chứa tiến trình?",o:["First-fit","Next-fit","Best-fit","Worst-fit"],a:2,e:"Best-fit: nhỏ nhất đủ lớn, để lại mảnh dư nhỏ nhất."},
+{c:7,q:"Chiến lược next-fit chọn vùng trống như thế nào?",o:["Vùng đầu tiên đủ lớn kể từ đầu bộ nhớ","Vùng đầu tiên đủ lớn kể từ vị trí cấp phát cuối cùng","Vùng lớn nhất","Vùng nhỏ nhất đủ lớn"],a:1,e:"Next-fit bắt đầu tìm từ con trỏ (vị trí vừa cấp), hết bộ nhớ thì quay lại đầu."},
+{c:7,q:"Trong cơ chế phân trang, bộ nhớ VẬT LÝ được chia thành các khối cùng kích thước gọi là gì?",o:["Trang (page)","Khung trang (frame)","Đoạn (segment)","Partition"],a:1,e:"Vật lý: frame. Luận lý: page. Hai loại cùng kích thước."},
+{c:7,q:"Phát biểu nào ĐÚNG về cơ chế phân trang?",o:["Gây phân mảnh ngoại","Không có phân mảnh ngoại nhưng vẫn có phân mảnh nội","Không có bất kỳ phân mảnh nào","Kích thước trang khác kích thước frame"],a:1,e:"Frame nào trống cũng dùng được nên không có phân mảnh ngoại; trang cuối của tiến trình có thể dùng không hết ⇒ phân mảnh nội."},
+{c:7,q:"Thanh ghi PTLR (page-table length register) cho biết điều gì?",o:["Vị trí bảng trang trong bộ nhớ","Kích thước của bảng trang","Số frame trống","Kích thước trang"],a:1,e:"PTBR trỏ đến bảng trang; PTLR là kích thước bảng (dùng trong bảo vệ bộ nhớ)."},
+{c:7,q:"Khi bảng trang đặt trong bộ nhớ chính và không có TLB, mỗi lần truy xuất dữ liệu cần mấy lần truy xuất bộ nhớ?",o:["1","2","3","Tùy kích thước trang"],a:1,e:"Một lần đọc mục bảng trang, một lần đọc dữ liệu."},
+{c:7,q:"TLB (translation look-aside buffer) được dùng để làm gì?",o:["Lưu toàn bộ bảng trang của mọi tiến trình","Lưu một phần các mục bảng trang trong bộ nhớ kết hợp tốc độ cao để giảm thời gian dịch địa chỉ","Lưu các trang bị thay ra","Thay thế bộ nhớ chính"],a:1,e:"TLB là bộ nhớ kết hợp tìm kiếm song song; hit thì có ngay số frame."},
+{c:7,q:"Mỗi mục trong TLB lưu cặp thông tin nào?",o:["(số trang, số frame)","(số đoạn, base)","(PID, độ ưu tiên)","(địa chỉ vật lý, dữ liệu)"],a:0,e:"TLB ánh xạ page number → frame number."},
+{c:7,q:"Bit valid-invalid trong mỗi mục bảng trang dùng để làm gì?",o:["Cho biết trang có thuộc không gian địa chỉ hợp lệ của tiến trình hay không","Cho biết trang đã bị sửa","Đếm số lần truy xuất trang","Cho biết kích thước trang"],a:0,e:"Valid: trang hợp lệ (trong bộ nhớ ảo, còn cho biết trang đang ở bộ nhớ chính). Truy xuất trang invalid gây trap."},
+{c:7,q:"Mục đích của phân trang đa cấp là gì?",o:["Tăng kích thước trang","Tránh phải cấp phát bảng trang lớn thành một khối liên tục trong bộ nhớ","Bỏ TLB","Loại bỏ phân mảnh nội"],a:1,e:"Không gian địa chỉ lớn ⇒ bảng trang rất lớn; chia p thành p1, p2… để bảng trang cũng được phân trang."},
+{c:7,q:"Bảng trang nghịch đảo (inverted page table) có đặc điểm gì?",o:["Mỗi tiến trình có một bảng riêng","Cả hệ thống chỉ có một bảng, mỗi mục ứng với một frame vật lý","Mỗi mục ứng với một trang ảo","Không cần lưu PID trong mục"],a:1,e:"Một bảng cho toàn hệ thống, số mục bằng số frame ⇒ tiết kiệm bộ nhớ nhưng tìm kiếm lâu hơn."},
+{c:7,q:"Địa chỉ luận lý trong cơ chế phân đoạn được biểu diễn thế nào?",o:["(số trang, offset)","(số hiệu đoạn, offset)","(base, limit)","(tên đoạn, kích thước đoạn)"],a:1,e:"&lt;segment-number, offset&gt;. Base và limit nằm trong bảng phân đoạn."},
+{c:7,q:"Trong phân đoạn, địa chỉ (s, d) hợp lệ khi nào?",o:["d &lt; base của đoạn s","d &lt; limit của đoạn s (và s &lt; STLR)","d &gt; limit","s &gt; STLR"],a:1,e:"Hợp lệ khi d &lt; limit, địa chỉ vật lý = base + d. STLR là số đoạn nên s phải nhỏ hơn STLR."},
+{c:7,q:"Thanh ghi STLR (segment-table length register) cho biết điều gì?",o:["Vị trí bảng phân đoạn","Số lượng đoạn của chương trình","Kích thước đoạn lớn nhất","Số frame trống"],a:1,e:"STBR: vị trí bảng phân đoạn. STLR: số đoạn."},
+{c:7,q:"Phân đoạn gây ra loại phân mảnh nào?",o:["Phân mảnh nội","Phân mảnh ngoại","Không có","Cả nội và ngoại như nhau"],a:1,e:"Các đoạn có kích thước khác nhau, cấp liên tục cho từng đoạn ⇒ lỗ trống rải rác."},
+{c:7,q:"Swapping là gì?",o:["Hoán đổi hai trang trong cùng một tiến trình","Chuyển tạm thời tiến trình ra bộ nhớ phụ rồi nạp lại vào bộ nhớ chính để tiếp tục","Đổi chỗ hai thanh ghi","Chuyển tiến trình giữa hai CPU"],a:1,e:"Roll out, roll in: dùng với định thời ưu tiên, tiến trình ưu tiên thấp bị đưa ra để nhường chỗ."},
+{c:7,q:"Không gian địa chỉ luận lý 32 bit, kích thước trang 4 KB. Số bit dành cho offset là bao nhiêu?",o:["10","12","20","32"],a:1,e:"4 KB = 2¹² byte ⇒ offset 12 bit, số trang 20 bit."},
+{c:7,q:"Tiến trình có kích thước 10 500 byte, kích thước trang 1024 byte. Cần bao nhiêu frame và phân mảnh nội bao nhiêu byte?",o:["10 frame, 260 byte","11 frame, 764 byte","11 frame, 260 byte","10 frame, 764 byte"],a:1,e:"10 500 = 10·1024 + 260 ⇒ cần 11 trang; trang cuối dư 1024 − 260 = 764 byte."},
+
+/* ---------------- CHƯƠNG 8 ---------------- */
+{c:8,q:"Bộ nhớ ảo là kỹ thuật gì?",o:["Kỹ thuật cho phép xử lý một tiến trình không được nạp toàn bộ vào bộ nhớ vật lý","Kỹ thuật nén bộ nhớ chính","Kỹ thuật dùng thanh ghi thay cho RAM","Kỹ thuật chia CPU thành nhiều CPU ảo"],a:0,e:"Định nghĩa trong slide chương 8."},
+{c:8,q:"Ưu điểm nào KHÔNG phải của bộ nhớ ảo?",o:["Số lượng tiến trình trong bộ nhớ nhiều hơn","Tiến trình có thể thực thi khi kích thước lớn hơn bộ nhớ thực","Giảm nhẹ công việc của lập trình viên","Thời gian truy xuất bộ nhớ luôn giảm"],a:3,e:"Page fault làm truy xuất có thể chậm đi nhiều; bộ nhớ ảo không làm giảm thời gian truy xuất."},
+{c:8,q:"Trên Windows, không gian tráo đổi giữa bộ nhớ chính và bộ nhớ phụ (swap space) thường là gì?",o:["Swap partition","File pagefile.sys","Thư mục /tmp","Registry"],a:1,e:"Linux dùng swap partition, Windows dùng file pagefile.sys."},
+{c:8,q:"Hai kỹ thuật cài đặt bộ nhớ ảo là gì?",o:["Phân trang theo yêu cầu và phân đoạn theo yêu cầu","Fixed partitioning và dynamic partitioning","Swapping và overlay","First-fit và best-fit"],a:0,e:"Demand paging và demand segmentation."},
+{c:8,q:"Trong phân trang theo yêu cầu, trang của tiến trình được nạp vào bộ nhớ chính khi nào?",o:["Ngay khi tiến trình được tạo","Chỉ khi trang được tham chiếu tới","Khi tiến trình kết thúc","Theo chu kỳ định thời"],a:1,e:"Lazy: chỉ nạp khi cần."},
+{c:8,q:"Page fault xảy ra khi nào?",o:["Truy xuất một trang có valid bit cho biết trang không có trong bộ nhớ chính","TLB miss","Truy xuất trang đã có trong bộ nhớ","Tiến trình kết thúc"],a:0,e:"Phần cứng gây ngắt page-fault trap, kích hoạt PFSR."},
+{c:8,q:"Bước ĐẦU TIÊN của PFSR (page-fault service routine) là gì?",o:["Chuyển tiến trình về trạng thái blocked","Cập nhật bảng trang","Chọn trang hy sinh","Chuyển tiến trình về ready"],a:0,e:"(1) blocked; (2) đọc trang từ đĩa vào frame trống, CPU cấp cho tiến trình khác; (3) I/O xong thì cập nhật bảng trang và chuyển về ready."},
+{c:8,q:"Trong lúc PFSR chờ đọc trang từ đĩa, CPU làm gì?",o:["Đứng chờ I/O xong","Được cấp cho tiến trình khác thực thi","Chạy lại lệnh gây lỗi trang","Tắt ngắt"],a:1,e:"Tiến trình gây lỗi trang bị block nên CPU chạy tiến trình khác."},
+{c:8,q:"Khi xảy ra lỗi trang mà không còn frame trống, PFSR làm gì?",o:["Chấm dứt tiến trình","Dùng giải thuật thay trang chọn victim page, ghi nó ra đĩa rồi nạp trang cần vào frame đó","Tăng kích thước bộ nhớ","Chuyển sang phân đoạn"],a:1,e:"Sau đó cập nhật page table và frame table."},
+{c:8,q:"Mục tiêu của các giải thuật thay trang là gì?",o:["Số lượng page fault nhỏ nhất","Số frame cấp cho tiến trình lớn nhất","Thời gian đọc đĩa nhỏ nhất","Bảng trang nhỏ nhất"],a:0,e:"Được đánh giá bằng số page fault trên một chuỗi tham chiếu."},
+{c:8,q:"Giải thuật FIFO chọn trang nào để thay?",o:["Trang được nạp vào bộ nhớ sớm nhất","Trang lâu nhất chưa được dùng","Trang sẽ được dùng trễ nhất trong tương lai","Trang được dùng ít lần nhất"],a:0,e:"FIFO chỉ quan tâm thời điểm nạp, không quan tâm trang có hay được dùng không."},
+{c:8,q:"Giải thuật OPT chọn trang nào để thay?",o:["Trang nạp sớm nhất","Trang sẽ được tham chiếu trễ nhất trong tương lai","Trang có thời điểm tham chiếu nhỏ nhất","Trang có số hiệu nhỏ nhất"],a:1,e:"OPT cho ít lỗi trang nhất nhưng phải biết trước chuỗi tham chiếu nên không cài đặt được trong thực tế."},
+{c:8,q:"Giải thuật LRU chọn trang nào để thay?",o:["Trang nạp sớm nhất","Trang sẽ dùng trễ nhất trong tương lai","Trang có thời điểm được tham chiếu gần nhất cách xa hiện tại nhất (lâu nhất chưa dùng)","Trang được dùng nhiều lần nhất"],a:2,e:"LRU: least recently used, trang có thời điểm tham chiếu nhỏ nhất."},
+{c:8,q:"Vì sao LRU khó cài đặt?",o:["Phải biết trước chuỗi tham chiếu","Cần phần cứng hỗ trợ ghi nhận thời điểm tham chiếu và tốn chi phí tìm trang LRU mỗi khi lỗi trang","Gây nghịch lý Belady","Không dùng được với bộ nhớ ảo"],a:1,e:"Slide: ít CPU cung cấp đủ hỗ trợ phần cứng cho LRU."},
+{c:8,q:"Nghịch lý Belady là gì?",o:["Số page fault tăng dù tiến trình được cấp nhiều frame hơn","Số page fault giảm khi tăng frame","CPU rảnh khi page fault cao","Tiến trình chạy chậm khi bộ nhớ lớn"],a:0,e:"Xảy ra với FIFO. Ví dụ chuỗi 1 2 3 4 1 2 5 1 2 3 4 5: 3 frame 9 lỗi, 4 frame 10 lỗi."},
+{c:8,q:"Giải thuật nào có thể gặp nghịch lý Belady?",o:["FIFO","OPT","LRU","Cả OPT và LRU"],a:0,e:"OPT và LRU không bị Belady."},
+{c:8,q:"Chuỗi 1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 (bài tập slide), 4 frame ban đầu trống. Số lỗi trang khi dùng LRU là bao nhiêu?",o:["8","10","12","13"],a:1,e:"LRU 4 frame: 10 lỗi (FIFO 13, OPT 8)."},
+{c:8,q:"Cùng chuỗi 1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 với 4 frame. Số lỗi trang khi dùng OPT là bao nhiêu?",o:["7","8","9","10"],a:1,e:"OPT 4 frame: 8 lỗi gồm 4 lỗi nạp ban đầu và các lần truy xuất trang 5, 6, 7 và trang 1 cuối cùng."},
+{c:8,q:"Kích thước trang 100 byte. Chuỗi địa chỉ 0130, 0245, 0170, 0402, 0499 tương ứng với chuỗi trang nào?",o:["1, 2, 1, 4, 4","1, 2, 1, 4, 5","0, 2, 1, 4, 4","13, 24, 17, 40, 49"],a:0,e:"Số trang = địa chỉ div 100: 130→1, 245→2, 170→1, 402→4, 499→4."},
+{c:8,q:"Cấp cho tiến trình quá ít frame thì sao?",o:["Giảm mức độ đa chương","Tăng số page fault","Giảm số page fault","Không ảnh hưởng"],a:1,e:"Ít frame ⇒ nhiều page fault; nhiều frame ⇒ giảm mức độ đa chương."},
+{c:8,q:"Chiến lược cấp phát frame động (variable-allocation) xử lý thế nào khi tỉ lệ page fault của tiến trình cao?",o:["Giảm bớt frame","Cấp thêm frame","Chấm dứt tiến trình","Giữ nguyên"],a:1,e:"Page fault cao ⇒ cấp thêm; thấp ⇒ giảm bớt."},
+{c:8,q:"Hệ thống có 100 frame và 5 tiến trình. Cấp phát bằng nhau thì mỗi tiến trình được bao nhiêu frame?",o:["5","20","25","100"],a:1,e:"100 / 5 = 20."},
+{c:8,q:"Cấp phát theo tỉ lệ: 62 frame, P1 có 10 trang, P2 có 127 trang. P2 được khoảng bao nhiêu frame?",o:["31","45","57","62"],a:2,e:"a2 = 127 / 137 × 62 ≈ 57,5 ⇒ 57 (P1 được khoảng 4)."},
+{c:8,q:"Cấp phát tĩnh (fixed-allocation) KHÔNG bao gồm chiến lược nào?",o:["Cấp phát bằng nhau","Cấp phát theo tỉ lệ kích thước","Cấp phát theo độ ưu tiên","Cấp phát theo tỉ lệ page fault hiện tại"],a:3,e:"Dựa vào tỉ lệ page fault khi chạy là chiến lược động."},
+{c:8,q:"Thrashing là hiện tượng gì?",o:["Các trang nhớ của tiến trình bị hoán chuyển vào/ra liên tục, hệ thống trì trệ","Tiến trình chờ tài nguyên mãi mãi","CPU luôn bận 100% vì tính toán","Bộ nhớ bị phân mảnh ngoại"],a:0,e:"Tiến trình thiếu frame ⇒ page fault rất cao ⇒ phần lớn thời gian dành cho đổi trang."},
+{c:8,q:"Theo mô hình cục bộ (locality), thrashing xảy ra khi nào?",o:["Tổng kích thước các locality lớn hơn kích thước bộ nhớ","Tổng kích thước locality nhỏ hơn bộ nhớ","Chỉ có một tiến trình","Kích thước trang quá lớn"],a:0,e:"Σ size of locality > memory size."},
+{c:8,q:"Locality là gì?",o:["Tập các trang được tham chiếu gần nhau","Vùng nhớ dành cho kernel","Tập các frame trống","Bảng trang của một tiến trình"],a:0,e:"Tiến trình gồm nhiều locality và chuyển từ locality này sang locality khác khi thực thi."},
+{c:8,q:"Working set WS của tiến trình Pi là gì?",o:["Tập các trang trong Δ tham chiếu gần nhất","Tập mọi trang của tiến trình","Tập các frame trống","Tập các trang đã bị thay ra"],a:0,e:"WSS_i là số trang khác nhau trong WS_i."},
+{c:8,q:"Chuỗi tham chiếu gần nhất trong cửa sổ Δ = 8 là 2 6 2 6 6 3 2 6. WSS bằng bao nhiêu?",o:["3","4","6","8"],a:0,e:"Các trang khác nhau: {2, 6, 3} ⇒ WSS = 3. Δ là độ dài cửa sổ, không phải WSS."},
+{c:8,q:"Chọn Δ (cửa sổ working set) quá lớn thì sao?",o:["Không bao phủ đủ locality","Bao phủ nhiều locality khác nhau","WSS luôn bằng 0","Giảm số page fault về 0"],a:1,e:"Δ nhỏ quá: không đủ phủ locality. Δ lớn quá: phủ nhiều locality. Δ = ∞: gồm mọi trang đã dùng."},
+{c:8,q:"Đặt D = Σ WSS_i, m là số frame của hệ thống. Khi D &gt; m, giải pháp working set làm gì?",o:["Cấp thêm frame cho mọi tiến trình","Tạm dừng một tiến trình, chuyển trang của nó ra đĩa và thu hồi frame","Tăng Δ","Chuyển sang FIFO"],a:1,e:"D > m ⇒ sẽ thrashing ⇒ tạm dừng bớt tiến trình."},
+{c:8,q:"Giải pháp working set đạt được điều gì?",o:["Loại trừ thrashing mà vẫn đảm bảo mức độ đa chương","Loại bỏ hoàn toàn page fault","Giảm kích thước bảng trang","Loại bỏ phân mảnh nội"],a:0,e:"Slide: WS loại trừ được tình trạng trì trệ mà vẫn đảm bảo mức độ đa chương."},
+{c:8,q:"Phát biểu nào SAI về bộ nhớ ảo?",o:["Kích thước tiến trình có thể lớn hơn bộ nhớ vật lý","Phần cứng phải hỗ trợ phân trang và/hoặc phân đoạn","HĐH phải quản lý việc di chuyển trang giữa bộ nhớ chính và bộ nhớ phụ","Mọi trang của tiến trình phải nằm trong bộ nhớ chính trước khi chạy"],a:3,e:"Đó chính là điều bộ nhớ ảo không yêu cầu."},
+];
+
+/* =====================================================================
+   CÂU TÍNH TOÁN SINH NGẪU NHIÊN — mỗi hàm trả về một câu {c,q,o,a,e,tb?}
+   ===================================================================== */
+// Tạo 4 lựa chọn số khác nhau, đáp án đúng ở vị trí ngẫu nhiên
+function numOpts(ans,cands,fmt){
+  fmt=fmt||(x=>String(x));
+  const seen=new Set([fmt(ans)]),list=[ans];
+  for(const c of cands){if(list.length>=4)break;if(c==null||Number.isNaN(c)||c<0)continue;const f=fmt(c);if(!seen.has(f)){seen.add(f);list.push(c)}}
+  let d=1;while(list.length<4){for(const c of [ans+d,ans-d]){if(list.length<4&&c>=0&&!seen.has(fmt(c))){seen.add(fmt(c));list.push(c)}}d++}
+  const o=shuffle(list);return {o:o.map(fmt),a:o.indexOf(ans)};
+}
+function txtOpts(ans,cands){const s=[ans];for(const c of cands){if(s.length>=4)break;if(!s.includes(c))s.push(c)}const o=shuffle(s);return {o,a:o.indexOf(ans)}}
+const vfmt=v=>"("+v.join(", ")+")";
+const vle=(a,b)=>a.every((x,i)=>x<=b[i]);
+const vadd=(a,b)=>a.map((x,i)=>x+b[i]);
+const vsub=(a,b)=>a.map((x,i)=>x-b[i]);
+
+/* ---- Chương 5 ---- */
+function g5sem(){
+  const k=ri(1,4),n=k+ri(2,4),m=ri(1,Math.min(2,n-k));
+  const S=k-n+m,blk=Math.max(0,-S);
+  const fmt=v=>`S = ${v[0]}, ${v[1]} tiến trình đang bị block`;
+  const cand=[[S-1,blk+1],[k-n,n-k],[S,blk+1],[S+1,Math.max(0,blk-1)],[-S,0]];
+  const ans=fmt([S,blk]);const o=txtOpts(ans,cand.map(fmt));
+  return {c:5,q:`Semaphore S khởi tạo bằng ${k}. Lần lượt ${n} tiến trình khác nhau gọi <code>wait(S)</code> (mỗi tiến trình một lần), sau đó ${m} tiến trình đang ở trong vùng tranh chấp gọi <code>signal(S)</code>. Giá trị của S và số tiến trình còn bị block là bao nhiêu?`,...o,
+    e:`S = ${k} − ${n} + ${m} = ${S}. ${S<0?`S âm nên |S| = ${blk} tiến trình còn chờ.`:"S ≥ 0 nên không tiến trình nào chờ."} (${n-k} tiến trình bị block sau các lệnh wait, mỗi signal đánh thức một tiến trình.)`};
+}
+function g5buf(){
+  const N=pick([5,6,8,10,12]),k=ri(1,N-1);
+  const fmt=v=>`mutex = ${v[0]}, empty = ${v[1]}, full = ${v[2]}`;
+  const ans=fmt([1,N-k,k]);
+  const o=txtOpts(ans,[fmt([1,k,N-k]),fmt([0,N-k,k]),fmt([1,N-k-1,k+1]),fmt([0,k,N-k]),fmt([1,N-k+1,k-1]),fmt([1,N,0])]);
+  return {c:5,q:`Bài toán bounded-buffer dùng 3 semaphore mutex, empty, full với buffer ${N} ô. Hiện buffer đang chứa ${k} phần tử và không có tiến trình nào ở trong vùng tranh chấp hay đang bị block. Giá trị các semaphore là gì?`,...o,
+    e:`empty đếm số ô trống = ${N} − ${k} = ${N-k}; full đếm số ô có dữ liệu = ${k}; không ai trong CS nên mutex = 1.`};
+}
+function g5wait(){
+  const k=ri(0,3),n=ri(4,7);
+  const blocked=Math.max(0,n-k);
+  const o=numOpts(blocked,[n-k+1,n,k,n-k-1]);
+  return {c:5,q:`Semaphore S = ${k}. Có ${n} tiến trình lần lượt gọi <code>wait(S)</code>, không có lệnh <code>signal(S)</code> nào. Có bao nhiêu tiến trình bị block?`,...o,
+    e:`Sau ${n} lần wait, S = ${k-n}. ${k-n<0?`|S| = ${n-k} tiến trình bị block.`:"S không âm nên không ai bị block."} ${k} tiến trình đầu đi qua được.`};
+}
+function g5order(){
+  // đồ thị ưu tiên dạng kim cương: số semaphore tối thiểu / số lần signal
+  const A=ri(2,4);
+  const o=numOpts(A,[A+1,1,2*A]);
+  return {c:5,q:`Tiểu trình T0 phải hoàn tất trước khi ${A} tiểu trình T1…T${A} bắt đầu. Dùng một semaphore s = 0: T0 chạy xong thì gọi <code>signal(s)</code> bao nhiêu lần, còn mỗi Ti (i = 1…${A}) gọi <code>wait(s)</code> trước khi chạy?`,...o,
+    e:`Mỗi lần signal cho phép đúng một tiến trình đi qua wait, nên T0 phải gọi signal(s) ${A} lần.`};
+}
+
+/* ---- Chương 6 ---- */
+function g6min(){
+  if(Math.random()<.5){
+    const n=ri(2,6),k=ri(2,5),ans=n*(k-1)+1;
+    const o=numOpts(ans,[n*k,n*(k-1),n*k-1,ans+n]);
+    return {c:6,q:`Hệ thống có ${n} tiến trình dùng chung một loại tài nguyên R, mỗi tiến trình cần tối đa ${k} thực thể R. Số thực thể R tối thiểu để chắc chắn KHÔNG xảy ra deadlock là bao nhiêu?`,...o,
+      e:`Trường hợp xấu nhất mỗi tiến trình giữ ${k} − 1 = ${k-1} thực thể và chờ thêm 1. Chỉ cần thêm 1 thực thể là một tiến trình hoàn tất: ${n}·${k-1} + 1 = ${ans}.`};
+  }
+  const k=ri(2,4),R=ri(6,14),ans=Math.floor((R-1)/(k-1));
+  const o=numOpts(ans,[Math.floor(R/k),ans+1,Math.floor(R/(k-1)),ans-1]);
+  return {c:6,q:`Hệ thống có ${R} thực thể của tài nguyên R; mỗi tiến trình cần tối đa ${k} thực thể. Số tiến trình nhiều nhất có thể chạy đồng thời mà chắc chắn KHÔNG deadlock là bao nhiêu?`,...o,
+    e:`Cần n·(${k} − 1) + 1 ≤ ${R} ⇒ n ≤ ${(R-1)}/${k-1} ⇒ n tối đa = ${ans}.`};
+}
+// Bảng Banker ngẫu nhiên có chuỗi an toàn
+function bankerState(np){
+  for(let t=0;t<200;t++){
+    const al=[],nd=[];
+    for(let i=0;i<np;i++){al.push([ri(0,3),ri(0,2),ri(0,3)]);nd.push([ri(0,4),ri(0,3),ri(0,4)])}
+    const ord=shuffle([...Array(np).keys()]);
+    let need0=[0,0,0],acc=[0,0,0];
+    ord.forEach(i=>{need0=need0.map((x,j)=>Math.max(x,nd[i][j]-acc[j]));acc=vadd(acc,al[i])});
+    const av=need0.map(x=>x+ri(0,1));
+    if(av.reduce((a,b)=>a+b,0)>9)continue;
+    // tránh bảng quá dễ: tiến trình nào cũng chạy được ngay
+    const okNow=nd.filter(n=>vle(n,av)).length;
+    if(okNow>2||okNow===0)continue;
+    return {al,nd,mx:al.map((a,i)=>vadd(a,nd[i])),av};
+  }
+  return null;
+}
+function runSeq(b,seq){let w=b.av.slice();const rows=[];for(const i of seq){if(!vle(b.nd[i],w))return {ok:false,fail:i,w,rows};rows.push({i,before:w});w=vadd(w,b.al[i])}return {ok:true,rows,w}}
+function findSafe(b){const n=b.al.length,done=Array(n).fill(false),seq=[];let w=b.av.slice();for(let s=0;s<n;s++){let f=-1;for(let i=0;i<n;i++)if(!done[i]&&vle(b.nd[i],w)){f=i;break}if(f<0)return null;done[f]=true;seq.push(f);w=vadd(w,b.al[f])}return seq}
+function bankTable(b,showNeed){
+  const h=`<tr><th rowspan="2"></th><th colspan="3">Allocation</th><th colspan="3">Max</th>${showNeed?'<th colspan="3">Need</th>':""}</tr><tr>${"<th>A</th><th>B</th><th>C</th>".repeat(showNeed?3:2)}</tr>`;
+  const r=b.al.map((a,i)=>`<tr><td class="l">P${i}</td>${a.map(x=>`<td>${x}</td>`).join("")}${b.mx[i].map(x=>`<td>${x}</td>`).join("")}${showNeed?b.nd[i].map(x=>`<td>${x}</td>`).join(""):""}</tr>`).join("");
+  return `<div class="tablewrap"><table class="mt"><thead>${h}</thead><tbody>${r}</tbody></table></div><p class="small" style="margin:4px 0 0">Available = ${vfmt(b.av)}</p>`;
+}
+function traceHtml(b,seq){const s=runSeq(b,seq);return s.rows.map(r=>`P${r.i}: Need ${vfmt(b.nd[r.i])} ≤ Work ${vfmt(r.before)} ⇒ Work = ${vfmt(vadd(r.before,b.al[r.i]))}`).join("<br>")}
+function g6safe(){
+  const np=ri(4,5),b=bankerState(np);if(!b)return g6min();
+  const good=findSafe(b);
+  const all=[];const seen=new Set([good.join()]);
+  for(let t=0;t<300&&all.length<3;t++){const p=shuffle([...Array(np).keys()]);const k=p.join();if(seen.has(k))continue;seen.add(k);if(!runSeq(b,p).ok)all.push(p)}
+  if(all.length<3)return g6min();
+  const fmt=s=>"&lt;"+s.map(i=>"P"+i).join(", ")+"&gt;";
+  const o=txtOpts(fmt(good),all.map(fmt));
+  const why=all.map(p=>{const r=runSeq(b,p);return `${fmt(p)} hỏng tại P${r.fail}: Need ${vfmt(b.nd[r.fail])} &gt; Work ${vfmt(r.w)}`}).join("<br>");
+  return {c:6,q:"Hệ thống có các tiến trình P0…P"+(np-1)+" và 3 loại tài nguyên A, B, C với trạng thái như bảng. Chuỗi nào sau đây là chuỗi an toàn?",tb:bankTable(b,false),...o,
+    e:`Need = Max − Allocation: ${b.nd.map((n,i)=>`P${i} ${vfmt(n)}`).join(", ")}.<br>${traceHtml(b,good)}<br>${why}`};
+}
+function g6need(){
+  const np=4,b=bankerState(np);if(!b)return g6min();
+  const i=ri(0,np-1);
+  const fmt=v=>vfmt(v);
+  const ans=fmt(b.nd[i]);
+  const o=txtOpts(ans,[fmt(vadd(b.mx[i],b.al[i])),fmt(b.al[i]),fmt(b.mx[i]),fmt(b.nd[(i+1)%np]),fmt(b.nd[(i+2)%np]),fmt(b.nd[i].map(x=>x+1)),fmt(vadd(b.av,b.al[i]))]);
+  return {c:6,q:`Với trạng thái trong bảng (giải thuật Banker), vector Need của P${i} là gì?`,tb:bankTable(b,false),...o,e:`Need = Max − Allocation = ${vfmt(b.mx[i])} − ${vfmt(b.al[i])} = ${ans}.`};
+}
+function g6req(){
+  const np=4,b=bankerState(np);if(!b)return g6min();
+  const OPTS=["Cấp ngay vì trạng thái mới vẫn an toàn","Không cấp: báo lỗi vì yêu cầu vượt quá Need","Không cấp: P phải chờ vì yêu cầu vượt quá Available","Không cấp: P phải chờ vì cấp xong trạng thái không an toàn"];
+  const want=ri(0,3);let i,req,res;
+  for(let t=0;t<400;t++){
+    i=ri(0,np-1);
+    if(want===1){req=b.nd[i].map(x=>x+(Math.random()<.4?1:0));if(vle(req,b.nd[i]))req[ri(0,2)]++}
+    else{req=b.nd[i].map(x=>ri(0,x));if(req.every(x=>x===0))continue}
+    res=evalReq(b,i,req);if(res.k===want)break;
+  }
+  return {c:6,q:`Với trạng thái trong bảng, P${i} yêu cầu thêm ${vfmt(req)}. Hệ thống xử lý thế nào?`,tb:bankTable(b,false),o:OPTS,a:res.k,k:1,e:res.e};
+}
+function evalReq(b,i,req){
+  const n=b.nd[i];
+  if(!vle(req,n))return {k:1,e:`Need của P${i} = ${vfmt(n)}; Request ${vfmt(req)} vượt Need ⇒ lỗi.`};
+  if(!vle(req,b.av))return {k:2,e:`Request ${vfmt(req)} ≤ Need ${vfmt(n)} nhưng vượt Available ${vfmt(b.av)} ⇒ chờ.`};
+  const nb={al:b.al.map((a,j)=>j===i?vadd(a,req):a),nd:b.nd.map((x,j)=>j===i?vsub(x,req):x),av:vsub(b.av,req)};
+  const s=findSafe(nb);
+  if(s)return {k:0,e:`Request ≤ Need và ≤ Available. Giả định cấp: Available = ${vfmt(nb.av)}, Need P${i} = ${vfmt(nb.nd[i])}. Chuỗi an toàn &lt;${s.map(x=>"P"+x).join(", ")}&gt;:<br>${traceHtml(nb,s)}`};
+  return {k:3,e:`Request ≤ Need và ≤ Available. Giả định cấp: Available = ${vfmt(nb.av)}; không tiến trình nào xếp tiếp được hết (không tồn tại chuỗi an toàn) ⇒ P${i} phải chờ.`};
+}
+
+/* ---- Chương 7 ---- */
+function g7trans(){
+  const P=pick([512,1024,2048,4096]),np=ri(4,6);
+  const fr=shuffle([...Array(12).keys()].map(x=>x+1)).slice(0,np);
+  const p=ri(0,np-1),d=ri(1,P-1),L=p*P+d,ans=fr[p]*P+d;
+  const tbl=fr.map((f,i)=>`${i} → ${f}`).join(", ");
+  const o=numOpts(ans,[L,fr[p]*P,fr[(p+1)%np]*P+d,(fr[p]+1)*P+d,fr[p]+d]);
+  return {c:7,q:`Kích thước trang ${P} byte. Bảng trang của tiến trình (trang → khung): ${tbl}. Địa chỉ luận lý ${L} tương ứng với địa chỉ vật lý nào?`,...o,
+    e:`${L} = ${p}·${P} + ${d} ⇒ trang ${p}, offset ${d}. Trang ${p} ở khung ${fr[p]} ⇒ ${fr[p]}·${P} + ${d} = ${ans}.`};
+}
+function g7hex(){
+  const pb=pick([10,12]),P=1<<pb,hexd=pb===12?3:null;
+  if(!hexd)return g7trans();
+  const p=ri(1,15),f=ri(16,60),d=ri(0,4095);
+  const L=(p<<12)|d,ans=(f<<12)|d;
+  const h=x=>"0x"+x.toString(16).toUpperCase();
+  const o=txtOpts(h(ans),[h((p<<12)|d),h(f*4096),h(((f+1)<<12)|d),h((f<<8)|(d&255))]);
+  return {c:7,q:`Kích thước trang 4 KB. Trang ${p} của tiến trình nằm ở khung ${f} (thập phân). Địa chỉ luận lý ${h(L)} tương ứng với địa chỉ vật lý nào?`,...o,
+    e:`4 KB = 2¹² ⇒ 3 chữ số hex cuối là offset = ${h(d)}, phần còn lại là trang ${p}. Khung ${f} = ${h(f)} ⇒ ghép ${h(f)} với offset được ${h(ans)}.`};
+}
+function g7bits(){
+  const v=ri(0,2);
+  if(v===0){
+    const pg=ri(5,9),ps=ri(9,12),fb=ri(4,8);
+    const ans=pg+ps;
+    const o=numOpts(ans,[fb+ps,pg+fb,ans+1,ps]);
+    return {c:7,q:`Không gian địa chỉ luận lý gồm ${1<<pg} trang, mỗi trang ${1<<ps} byte, ánh xạ vào bộ nhớ vật lý ${1<<fb} khung. Địa chỉ luận lý cần bao nhiêu bit?`,...o,e:`${1<<pg} = 2^${pg}, ${1<<ps} = 2^${ps} ⇒ ${pg} + ${ps} = ${ans} bit. (Địa chỉ vật lý: ${fb} + ${ps} = ${fb+ps} bit.)`};
+  }
+  if(v===1){
+    const pg=ri(5,9),ps=ri(9,12),fb=ri(4,8);
+    const ans=fb+ps;
+    const o=numOpts(ans,[pg+ps,pg+fb,ans-1,fb]);
+    return {c:7,q:`Không gian địa chỉ luận lý gồm ${1<<pg} trang, mỗi trang ${1<<ps} byte, ánh xạ vào bộ nhớ vật lý ${1<<fb} khung. Địa chỉ vật lý cần bao nhiêu bit?`,...o,e:`${1<<fb} khung = 2^${fb}, khung cùng kích thước trang 2^${ps} ⇒ ${fb} + ${ps} = ${ans} bit.`};
+  }
+  const ab=pick([32,32,36,40]),ps=pick([12,13,14]),eb=pick([4,8]);
+  const nE=ab-ps,sizeExp=nE+Math.log2(eb);
+  const fmt=e=>e>=30?`${2**(e-30)} GB`:e>=20?`${2**(e-20)} MB`:`${2**(e-10)} KB`;
+  const o=txtOpts(fmt(sizeExp),[fmt(nE),fmt(sizeExp+1),fmt(sizeExp-1),fmt(ab-Math.log2(eb))]);
+  return {c:7,q:`Địa chỉ luận lý ${ab} bit, kích thước trang ${2**(ps-10)} KB, mỗi mục bảng trang ${eb} byte. Bảng trang một cấp của một tiến trình có kích thước bao nhiêu?`,...o,
+    e:`Offset ${ps} bit ⇒ số mục = 2^(${ab} − ${ps}) = 2^${nE}. Kích thước = 2^${nE} × ${eb} = 2^${sizeExp} byte = ${fmt(sizeExp)}.`};
+}
+function g7eat(){
+  const eps=pick([10,12,15,20,25]),x=pick([80,100,120,150,200]),al=pick([.75,.8,.85,.9,.95,.98]);
+  const r=v=>Math.round(v*100)/100;
+  if(Math.random()<.65){
+    const ans=r(eps+(2-al)*x);
+    const o=numOpts(ans,[r(eps+x),r((eps+x)*al+2*x*(1-al)),r(2*x+eps),r(eps+(1+al)*x)],v=>v+" ns");
+    return {c:7,q:`Bảng trang đặt trong bộ nhớ chính, có TLB. Thời gian tìm trong TLB ε = ${eps} ns, một chu kỳ truy xuất bộ nhớ x = ${x} ns, hit ratio α = ${al}. Thời gian truy xuất hiệu dụng (EAT) là bao nhiêu?`,...o,
+      e:`EAT = (ε + x)·α + (ε + 2x)·(1 − α) = ε + (2 − α)·x = ${eps} + ${r(2-al)}·${x} = ${ans} ns.`};
+  }
+  const eat=r(eps+(2-al)*x);
+  const o=numOpts(x,[r((eat-eps)/(1+al)),r(eat-eps),r(eat/(2-al)),r((eat-eps)/2)],v=>v+" ns");
+  return {c:7,q:`Bảng trang trong bộ nhớ chính, dùng TLB với thời gian tìm ε = ${eps} ns và hit ratio α = ${al}; đo được EAT = ${eat} ns. Một chu kỳ truy xuất bộ nhớ x là bao nhiêu?`,...o,
+    e:`EAT = ε + (2 − α)·x ⇒ x = (${eat} − ${eps}) / ${r(2-al)} = ${x} ns.`};
+}
+function g7seg(){
+  const segs=[...Array(4)].map(()=>({b:ri(2,90)*100+ri(0,9)*10,l:ri(10,60)*10}));
+  const s=ri(0,3),bad=Math.random()<.35,d=bad?segs[s].l+ri(0,200):ri(0,segs[s].l-1);
+  const TRAP="Không hợp lệ (offset ≥ limit, phát sinh trap)";
+  const tbl=segs.map((x,i)=>`đoạn ${i}: base ${x.b}, limit ${x.l}`).join("; ");
+  const ans=bad?TRAP:String(segs[s].b+d);
+  const c=[String(segs[s].b+d),String(segs[s].l+d),String(segs[(s+1)%4].b+d),TRAP,String(segs[s].b+segs[s].l)];
+  const o=txtOpts(ans,c);
+  return {c:7,q:`Bảng phân đoạn: ${tbl}. Địa chỉ luận lý (${s}, ${d}) ứng với địa chỉ vật lý nào?`,...o,
+    e:bad?`Đoạn ${s} có limit ${segs[s].l}; offset ${d} ≥ ${segs[s].l} ⇒ không hợp lệ.`:`${d} &lt; limit ${segs[s].l} ⇒ hợp lệ; địa chỉ vật lý = base + d = ${segs[s].b} + ${d} = ${segs[s].b+d}.`};
+}
+function g7fit(){
+  for(let t=0;t<100;t++){
+    const holes=shuffle([...Array(30).keys()].map(x=>(x+5)*20)).slice(0,6);
+    const req=ri(6,25)*20+ri(0,1)*10;
+    const fits=holes.map((h,i)=>({h,i})).filter(x=>x.h>=req);
+    if(fits.length<3)continue;
+    const alg=pick(["first-fit","best-fit","worst-fit"]);
+    const first=fits[0],best=fits.reduce((a,b)=>b.h<a.h?b:a),worst=fits.reduce((a,b)=>b.h>a.h?b:a);
+    const pickd={"first-fit":first,"best-fit":best,"worst-fit":worst}[alg];
+    if(new Set([first.i,best.i,worst.i]).size<3)continue;
+    const fmt=x=>`Vùng ${x.i+1} (${x.h} KB)`;
+    const rest=holes.map((h,i)=>({h,i})).filter(x=>![first.i,best.i,worst.i].includes(x.i));
+    const o=txtOpts(fmt(pickd),[first,best,worst,...rest].map(fmt));
+    return {c:7,q:`Các vùng trống theo thứ tự trong bộ nhớ: ${holes.map((h,i)=>`${i+1} (${h} KB)`).join(", ")}. Tiến trình cần ${req} KB. Dùng chiến lược <b>${alg}</b> thì tiến trình được cấp vào vùng nào?`,...o,
+      e:`Các vùng đủ chứa: ${fits.map(fmt).join(", ")}. First-fit chọn vùng đủ đầu tiên (${fmt(first)}), best-fit chọn vùng nhỏ nhất (${fmt(best)}), worst-fit chọn vùng lớn nhất (${fmt(worst)}).`};
+  }
+  return g7trans();
+}
+
+/* ---- Chương 8 ---- */
+function simPR(s,n,alg){
+  let fr=[],f=0;const last={},ld={};
+  s.forEach((p,t)=>{
+    if(fr.includes(p)){last[p]=t;return}
+    f++;
+    if(fr.length<n)fr.push(p);
+    else{let v;
+      if(alg==="FIFO")v=fr.reduce((a,b)=>ld[a]<ld[b]?a:b);
+      else if(alg==="LRU")v=fr.reduce((a,b)=>last[a]<last[b]?a:b);
+      else{const nx=q=>{const i=s.indexOf(q,t+1);return i<0?1e9:i};v=fr.reduce((a,b)=>nx(a)>=nx(b)?a:b)}
+      fr[fr.indexOf(v)]=p}
+    ld[p]=t;last[p]=t;
+  });return f;
+}
+function g8pf(){
+  const n=pick([3,3,4]),len=n===3?12:14,pages=n===3?6:7;
+  let s;for(let t=0;t<50;t++){s=[...Array(len)].map(()=>ri(0,pages-1));for(let i=1;i<len;i++)if(s[i]===s[i-1])s[i]=(s[i]+1)%pages;const r=["FIFO","LRU","OPT"].map(a=>simPR(s,n,a));if(new Set(r).size>=2)break}
+  const alg=pick(["FIFO","LRU","OPT"]);
+  const res={FIFO:simPR(s,n,"FIFO"),LRU:simPR(s,n,"LRU"),OPT:simPR(s,n,"OPT")};
+  const o=numOpts(res[alg],[...Object.values(res),res[alg]+1,res[alg]-1]);
+  return {c:8,q:`Tiến trình được cấp ${n} khung trang, ban đầu các khung đều trống. Chuỗi tham chiếu trang: <code>${s.join(" ")}</code>. Dùng giải thuật <b>${alg}</b> thì xảy ra bao nhiêu lỗi trang (tính cả các lỗi nạp ban đầu)?`,...o,
+    e:`${alg}: ${res[alg]} lỗi trang. Để so sánh: FIFO ${res.FIFO}, LRU ${res.LRU}, OPT ${res.OPT}. Có thể kiểm tra bảng từng bước ở tab Mô phỏng thay trang của trang ôn thi cuối kỳ.`};
+}
+function g8victim(){
+  const n=3;let s,info;
+  for(let t=0;t<80;t++){
+    s=[...Array(10)].map(()=>ri(0,5));for(let i=1;i<10;i++)if(s[i]===s[i-1])s[i]=(s[i]+1)%6;
+    const alg=pick(["FIFO","LRU","OPT"]);
+    // mô phỏng đến lần thay trang thứ hai
+    let fr=[];const last={},ld={};let rep=0;info=null;
+    for(let i=0;i<s.length;i++){const p=s[i];
+      if(fr.includes(p)){last[p]=i;continue}
+      if(fr.length<n){fr.push(p);ld[p]=i;last[p]=i;continue}
+      let v;if(alg==="FIFO")v=fr.reduce((a,b)=>ld[a]<ld[b]?a:b);else if(alg==="LRU")v=fr.reduce((a,b)=>last[a]<last[b]?a:b);else{const nx=q=>{const j=s.indexOf(q,i+1);return j<0?1e9:j};v=fr.reduce((a,b)=>nx(a)>=nx(b)?a:b)}
+      rep++;
+      const snap=fr.slice();
+      fr[fr.indexOf(v)]=p;ld[p]=i;last[p]=i;
+      if(rep===2&&i<9){info={alg,i,p,v,snap};break}
+    }
+    if(info){
+      // tránh câu mà 3 giải thuật cùng chọn một victim (vẫn hợp lệ, nhưng ít phân loại)
+      break;
+    }
+  }
+  if(!info)return g8pf();
+  const {alg,i,p,v,snap}=info;
+  const o=txtOpts("Trang "+v,snap.filter(x=>x!==v).map(x=>"Trang "+x).concat(["Trang "+p,"Không thay trang nào"]));
+  return {c:8,q:`Tiến trình có 3 khung trang trống ban đầu, dùng giải thuật <b>${alg}</b>. Chuỗi tham chiếu: <code>${s.join(" ")}</code>. Tại lần truy xuất thứ ${i+1} (trang ${p}), trang nào bị thay ra?`,...o,
+    e:`Ngay trước lần truy xuất thứ ${i+1}, các khung chứa {${snap.join(", ")}} và trang ${p} chưa có ⇒ lỗi trang. ${alg==="FIFO"?"FIFO chọn trang nạp sớm nhất":alg==="LRU"?"LRU chọn trang lâu nhất chưa dùng":"OPT chọn trang được dùng lại trễ nhất (hoặc không dùng lại)"} ⇒ trang ${v}.`};
+}
+function g8alloc(){
+  const m=pick([40,48,60,64,80,96,100]),s1=ri(5,40)*2,s2=ri(20,120),s3=ri(10,80);
+  const S=s1+s2+s3,who=ri(1,3),sz=[s1,s2,s3][who-1],ans=Math.floor(sz/S*m);
+  const o=numOpts(ans,[Math.floor(m/3),Math.round(sz/S*m)===ans?ans+1:Math.round(sz/S*m),Math.floor(sz/m*3),Math.floor([s1,s2,s3][who%3]/S*m)]);
+  return {c:8,q:`Hệ thống có ${m} frame cấp phát theo tỉ lệ kích thước cho 3 tiến trình: P1 ${s1} trang, P2 ${s2} trang, P3 ${s3} trang. P${who} được bao nhiêu frame (làm tròn xuống)?`,...o,
+    e:`a = s / S × m = ${sz} / ${S} × ${m} ≈ ${(sz/S*m).toFixed(2)} ⇒ ${ans} frame.`};
+}
+function g8ws(){
+  const len=14,D=ri(4,6);let s=[...Array(len)].map(()=>ri(1,7));
+  const t=ri(D+2,len);const win=s.slice(t-D,t);const ws=[...new Set(win)];
+  const o=numOpts(ws.length,[D,ws.length+1,ws.length-1,new Set(s.slice(0,t)).size]);
+  return {c:8,q:`Chuỗi tham chiếu trang (t = 1, 2, …): <code>${s.join(" ")}</code>. Với Δ = ${D}, kích thước tập làm việc WSS tại thời điểm t = ${t} là bao nhiêu?`,...o,
+    e:`Cửa sổ ${D} tham chiếu gần nhất (t = ${t-D+1}…${t}): ${win.join(" ")} ⇒ các trang khác nhau {${ws.sort((a,b)=>a-b).join(", ")}} ⇒ WSS = ${ws.length}.`};
+}
+
+const GEN={5:[g5sem,g5buf,g5wait,g5order],6:[g6safe,g6min,g6need,g6req],7:[g7trans,g7hex,g7bits,g7eat,g7seg,g7fit],8:[g8pf,g8victim,g8alloc,g8ws]};
+function genSet(c,k){const fns=shuffle(GEN[c]);const out=[];for(let i=0;i<k;i++){const q=fns[i%fns.length]();q.gen=1;out.push(q)}return out}
+// Xáo thứ tự lựa chọn cho câu lý thuyết (giữ nguyên khi k = 1)
+function shuffled(q){if(q.k)return {...q};const idx=shuffle([0,1,2,3]);return {...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}}
+
+/* =====================================================================
+   LUYỆN TẬP
+   ===================================================================== */
+BANK.forEach((q,i)=>q.id=i);
+let pAns=store.get("it007qt-practice",{});
+let fChap=0,calc={},calcAns={},order=BANK.map(q=>q.id);
+function refreshCalc(){calc={};calcAns={};[5,6,7,8].forEach(c=>{calc[c]=genSet(c,4)})}
+refreshCalc();
+function practiceItems(){
+  const ow=$("#onlyWrong").checked,on=$("#onlyNew").checked;
+  const items=[];
+  order.forEach(id=>{const q=BANK[id];if(fChap&&q.c!==fChap)return;const a=pAns[id];
+    if(ow&&!(a!==undefined&&a!==q.a))return; if(on&&a!==undefined)return; items.push({key:"b"+id,q,a})});
+  [5,6,7,8].forEach(c=>{if(fChap&&c!==fChap)return;calc[c].forEach((q,j)=>{const key="g"+c+"-"+j,a=calcAns[key];
+    if(ow&&!(a!==undefined&&a!==q.a))return; if(on&&a!==undefined)return; items.push({key,q,a})})});
+  return items;
+}
+function qHtml(it,n,mode){
+  const {q,a}=it,done=a!==undefined;
+  const cls=mode==="review"?(a===undefined?"q skipped":a===q.a?"q correct":"q wrongq"):(done?(a===q.a?"q correct":"q wrongq"):"q");
+  const opts=q.o.map((o,k)=>{let c="opt";
+    if(mode==="practice"&&done){if(k===q.a)c+=" is-right";else if(k===a)c+=" is-wrong"}
+    if(mode==="exam"&&a===k)c+=" sel";
+    if(mode==="review"){if(k===q.a)c+=" is-right";else if(k===a)c+=" is-wrong"}
+    const dis=(mode==="practice"&&done)||mode==="review";
+    return `<button class="${c}" data-key="${it.key}" data-k="${k}" ${dis?"disabled":""}><span class="L">${"ABCD"[k]}.</span><span>${o}</span></button>`}).join("");
+  const showEx=(mode==="practice"&&done)||mode==="review";
+  const ex=showEx?`<div class="explain"><b class="k">Đáp án ${"ABCD"[q.a]}.</b> ${mode==="review"&&a===undefined?"<i>(Bỏ trống)</i> ":""}${q.e||""}</div>`:"";
+  return `<article class="${cls}" id="${mode}-${n}"><div class="qhead"><span class="qn">Câu ${n+1}</span><span class="tag">C${q.c}</span>${q.gen?'<span class="tag">Tính toán</span>':""}</div><div class="qtext">${q.q}</div>${q.tb||""}<div class="opts">${opts}</div>${ex}</article>`;
+}
+function renderPractice(){
+  const items=practiceItems();
+  let r=0,w=0;items.forEach(it=>{if(it.a===undefined)return;if(it.a===it.q.a)r++;else w++});
+  $("#scRight").textContent=r;$("#scWrong").textContent=w;
+  $("#scLeft").textContent=`${items.length-r-w} chưa làm / ${items.length} câu`;
+  $("#scBar").style.width=items.length?((r+w)/items.length*100)+"%":"0%";
+  $("#qlist").innerHTML=items.length?items.map((it,n)=>qHtml(it,n,"practice")).join(""):`<div class="card empty">Không có câu nào khớp bộ lọc.</div>`;
+}
+$("#qlist").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  const key=b.dataset.key,k=+b.dataset.k;
+  if(key[0]==="b"){pAns[+key.slice(1)]=k;store.set("it007qt-practice",pAns)}else calcAns[key]=k;
+  const y=window.scrollY;renderPractice();window.scrollTo(0,y);
+});
+document.querySelectorAll("#chapSeg button").forEach(b=>b.addEventListener("click",()=>{fChap=+b.dataset.c;document.querySelectorAll("#chapSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));renderPractice()}));
+["#onlyWrong","#onlyNew"].forEach(s=>$(s).addEventListener("change",renderPractice));
+$("#shuffleBtn").addEventListener("click",()=>{order=shuffle(order);renderPractice()});
+$("#newCalcBtn").addEventListener("click",()=>{refreshCalc();renderPractice()});
+$("#resetBtn").addEventListener("click",()=>{
+  BANK.forEach(q=>{if(!fChap||q.c===fChap)delete pAns[q.id]});store.set("it007qt-practice",pAns);
+  Object.keys(calcAns).forEach(k=>{if(!fChap||k.startsWith("g"+fChap))delete calcAns[k]});
+  $("#onlyWrong").checked=false;$("#onlyNew").checked=false;renderPractice();
+});
+renderPractice();
+
+/* =====================================================================
+   KIỂM TRA THỬ 45 CÂU / 30 PHÚT
+   ===================================================================== */
+const PLAN={5:{n:12,g:3},6:{n:11,g:3},7:{n:11,g:4},8:{n:11,g:3}};
+const DURATION=30*60*1000;
+let exam=store.get("it007qt-exam",null),tick=null;
+function buildExam(){
+  const qs=[];
+  [5,6,7,8].forEach(c=>{
+    const {n,g}=PLAN[c];
+    const th=shuffle(BANK.filter(q=>q.c===c)).slice(0,n-g).map(shuffled);
+    qs.push(...shuffle(th.concat(genSet(c,g))));
+  });
+  return {qs:qs.map(q=>({c:q.c,q:q.q,o:q.o,a:q.a,e:q.e,tb:q.tb||"",gen:q.gen||0})),ans:{},start:Date.now(),end:Date.now()+DURATION,done:false};
+}
+function saveExam(){store.set("it007qt-exam",exam)}
+function fmtTime(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function showPane(p){["exStart","exRun","exResult"].forEach(x=>{$("#"+x).hidden=x!==p})}
+function renderExam(){
+  showPane("exRun");
+  $("#exList").innerHTML=exam.qs.map((q,n)=>qHtml({key:"e"+n,q,a:exam.ans[n]},n,"exam")).join("");
+  renderSheet();updateTimer();
+  clearInterval(tick);tick=setInterval(updateTimer,500);
+}
+function renderSheet(){
+  $("#sheet").innerHTML=exam.qs.map((q,n)=>`<button class="${exam.ans[n]!==undefined?"done":""}" data-go="${n}" title="Câu ${n+1}">${n+1}</button>`).join("");
+  $("#exDone").textContent=Object.keys(exam.ans).length;
+}
+function updateTimer(){
+  const left=exam.end-Date.now();
+  $("#timer").textContent=fmtTime(left);
+  $("#timer").classList.toggle("low",left<5*60*1000);
+  if(left<=0)finishExam();
+}
+$("#exList").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||exam.done)return;
+  const n=+b.dataset.key.slice(1),k=+b.dataset.k;
+  exam.ans[n]=k;saveExam();
+  b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));
+  renderSheet();hideConfirm();
+});
+function jump(prefix,n){const el=document.getElementById(prefix+"-"+n);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
+$("#sheet").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)jump("exam",+b.dataset.go)});
+$("#rsSheet").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if($("#rsOnlyWrong").checked){$("#rsOnlyWrong").checked=false;renderResult()}jump("review",+b.dataset.go)});
+function askSubmit(){
+  const left=exam.qs.length-Object.keys(exam.ans).length;
+  if(left===0){finishExam();return}
+  $("#confirmMsg").textContent=`Còn ${left} câu chưa chọn.`;
+  $("#confirmBox").classList.add("on");$("#submitBtn").hidden=true;
+  $("#confirmBox").scrollIntoView({block:"nearest"});
+}
+function hideConfirm(){$("#confirmBox").classList.remove("on");$("#submitBtn").hidden=false}
+$("#submitBtn").addEventListener("click",askSubmit);
+$("#submitBtn2").addEventListener("click",()=>{window.scrollTo({top:0});askSubmit()});
+$("#confirmYes").addEventListener("click",finishExam);
+$("#confirmNo").addEventListener("click",hideConfirm);
+function finishExam(){
+  if(!exam||exam.done)return;
+  clearInterval(tick);hideConfirm();
+  exam.done=true;exam.finishedAt=Math.min(Date.now(),exam.end);saveExam();
+  const right=exam.qs.filter((q,n)=>exam.ans[n]===q.a).length;
+  store.set("it007qt-last",{score:Math.round(right/exam.qs.length*1000)/100,right,at:Date.now()});
+  renderResult();window.scrollTo({top:0});
+}
+function renderResult(){
+  showPane("exResult");
+  const N=exam.qs.length,right=exam.qs.filter((q,n)=>exam.ans[n]===q.a).length;
+  const blank=exam.qs.filter((q,n)=>exam.ans[n]===undefined).length;
+  const score=Math.round(right/N*1000)/100;
+  $("#rsScore").textContent=score.toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const used=(exam.finishedAt||Date.now())-exam.start;
+  $("#rsStats").innerHTML=`<div class="stat"><b>${right}/${N}</b><span>câu đúng</span></div><div class="stat"><b>${N-right-blank}</b><span>câu sai</span></div><div class="stat"><b>${blank}</b><span>bỏ trống</span></div><div class="stat"><b>${fmtTime(Math.min(used,DURATION))}</b><span>thời gian làm</span></div>`;
+  const names={5:"Đồng bộ tiến trình",6:"Deadlock",7:"Quản lý bộ nhớ",8:"Bộ nhớ ảo"};
+  $("#rsChap").innerHTML=`<thead><tr><th>Chương</th><th>Đúng</th><th>Tỉ lệ</th></tr></thead><tbody>${[5,6,7,8].map(c=>{const ids=exam.qs.map((q,n)=>n).filter(n=>exam.qs[n].c===c);const r=ids.filter(n=>exam.ans[n]===exam.qs[n].a).length;const p=Math.round(r/ids.length*100);return `<tr><td>C${c} · ${names[c]}</td><td>${r}/${ids.length}</td><td style="color:var(${p>=80?"--good":p>=50?"--warn":"--bad"});font-weight:600">${p}%</td></tr>`}).join("")}</tbody>`;
+  $("#rsSheet").innerHTML=exam.qs.map((q,n)=>{const a=exam.ans[n];return `<button class="${a===undefined?"skip":a===q.a?"ok":"no"}" data-go="${n}">${n+1}</button>`}).join("");
+  const only=$("#rsOnlyWrong").checked;
+  $("#rsList").innerHTML=exam.qs.map((q,n)=>{if(only&&exam.ans[n]===q.a)return "";return qHtml({key:"r"+n,q,a:exam.ans[n]},n,"review")}).join("")||`<div class="card empty">Không có câu sai. Rất tốt!</div>`;
+}
+$("#rsOnlyWrong").addEventListener("change",renderResult);
+function startNew(){exam=buildExam();saveExam();renderExam();window.scrollTo({top:0})}
+$("#startExam").addEventListener("click",startNew);
+$("#newExam").addEventListener("click",()=>{store.del("it007qt-exam");exam=null;showStart();window.scrollTo({top:0})});
+function showStart(){
+  showPane("exStart");
+  const last=store.get("it007qt-last",null);
+  $("#lastScore").textContent=last?`Lần gần nhất: ${String(last.score).replace(".",",")} điểm (${last.right}/45 câu)`:"";
+}
+function initExam(){
+  if(exam&&exam.qs&&exam.qs.length){
+    if(exam.done)renderResult();
+    else if(Date.now()>=exam.end){renderExam();finishExam()}
+    else renderExam();
+  } else {exam=null;showStart()}
+}
+initExam();
+go(store.get("it007qt-tab","lythuyet"));
+</script>
+</body>
+</html>

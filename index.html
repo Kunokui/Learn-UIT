@@ -67,7 +67,7 @@ const SUBJECTS = {
   IT007: "Hệ điều hành",
   SS010: "Lịch sử Đảng Cộng sản Việt Nam",
 };
-const TERMS = ["Giữa kỳ", "Cuối kỳ", "Khác"];
+const TERMS = ["Giữa kỳ", "Quá trình", "Cuối kỳ", "Khác"];
 let files = [];
 
 // Bỏ dấu để so khớp "giữa kỳ" / "giua ki" / "Giữa kì"
@@ -78,7 +78,7 @@ function parse(path) {
   const t = titleOf(path);
   const m = t.match(/\b([A-Z]{2,4}\d{3})\b/i);
   const p = plain(t);
-  const term = /giua\s*k[iy]/.test(p) ? "Giữa kỳ" : /cuoi\s*k[iy]/.test(p) ? "Cuối kỳ" : "Khác";
+  const term = /giua\s*k[iy]/.test(p) ? "Giữa kỳ" : /qua\s*trinh/.test(p) ? "Quá trình" : /cuoi\s*k[iy]/.test(p) ? "Cuối kỳ" : "Khác";
   return { path, title: t, code: m ? m[1].toUpperCase() : "Khác", term };
 }
 
@@ -95,7 +95,8 @@ function render() {
   if (!codes.length) { el.innerHTML = '<p class="empty">Không có bài nào.</p>'; return; }
   el.innerHTML = codes.map(code => {
     const items = groups[code];
-    const terms = TERMS.filter(t => t !== "Khác" || items.some(f => f.term === "Khác")).map(t => {
+    // "Quá trình" và "Khác" chỉ hiện khi môn có bài thuộc mục đó
+    const terms = TERMS.filter(t => t === "Giữa kỳ" || t === "Cuối kỳ" || items.some(f => f.term === t)).map(t => {
       const list = items.filter(f => f.term === t);
       return `<div class="term"><h3>${t}</h3>` + (list.length
         ? "<ul>" + list.map(f => `<li><a href="#view=${encodeURIComponent(f.path)}">${f.title}</a></li>`).join("") + "</ul>"
